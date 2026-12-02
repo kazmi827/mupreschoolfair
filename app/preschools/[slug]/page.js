@@ -7,6 +7,8 @@ import InquiryForm from "@/components/InquiryForm";
 import SchoolMap from "@/components/SchoolMap";
 import GuideSections from "@/components/GuideSections";
 import { AreaContext, DataDepthTable } from "@/components/DepthSections";
+import RaceSexSection from "@/components/RaceSexSection";
+import LicenseSection from "@/components/LicenseSection";
 import {
   DATA_DATES,
   SITE_URL,
@@ -30,6 +32,8 @@ import {
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
+import { getRaceSex } from "@/lib/raceSex";
+import { getLicensing } from "@/lib/licensing";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -133,6 +137,8 @@ export default async function PreschoolPage({ params }) {
   // Depth enrichment (v3): per-school fields + per-area medians.
   // Missing values stay missing — never invented.
   const depth = getDepth(s.slug);
+  const raceSex = getRaceSex(s.slug);
+  const licensing = getLicensing(s.slug);
   const areaStats = getAreaStats(s.state);
   const citySchools = getPreschoolsByCity(s.city, s.state, 50);
   const nearby = citySchools.filter((x) => x.slug !== s.slug).slice(0, 8);
@@ -187,7 +193,7 @@ export default async function PreschoolPage({ params }) {
           },
           {
             q: `Does this page show tuition or hours?`,
-            a: "No. Tuition, hours, curriculum, capacity, a website, ratings and reviews are not in the source data, so they are never shown here. Use the tour-request form on this page and ask the center directly.",
+            a: `No. Tuition, curriculum, ratings and reviews are not in the source data, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this center${licensing ? " — see the license section on this page" : " — no license record is shown for this center"}. Use the tour-request form on this page and ask the center directly.`,
           },
         ]
       : [
@@ -216,7 +222,7 @@ export default async function PreschoolPage({ params }) {
           },
           {
             q: `Does this page show tuition or hours?`,
-            a: "No. Tuition, hours, curriculum, capacity, a website, ratings and reviews are not in the survey data, so they are never shown here. Use the tour-request form on this page and ask the school directly.",
+            a: `No. Tuition, curriculum, ratings and reviews are not in the survey data, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this school${licensing ? " — see the license section on this page" : " — no license record is shown for this school"}. Use the tour-request form on this page and ask the school directly.`,
           },
         ];
 
@@ -461,8 +467,10 @@ export default async function PreschoolPage({ params }) {
               <p>
                 <strong>Honest note:</strong> this page shows the
                 school&apos;s {s.src === "hs" ? "center record" : "survey record"}, not a live listing. Tuition,
-                hours, curriculum, capacity, a website, ratings and reviews
-                are not in the {s.src === "hs" ? "source data" : "survey data"} and are never shown here. Confirm
+                curriculum, ratings and reviews
+                are not in the {s.src === "hs" ? "source data" : "survey data"} and are never shown here. Hours,
+                capacity and a website are shown only when a state license
+                record for this school lists them{licensing ? "" : " — no license record is shown for this school"}. Confirm
                 current enrollment and availability directly with the {s.src === "hs" ? "center" : "school"}{" "}
                 before visiting.
               </p>
@@ -490,6 +498,10 @@ export default async function PreschoolPage({ params }) {
                 />
               </>
             )}
+
+            {raceSex && (<RaceSexSection school={s} raceSex={raceSex} />)}
+
+            {licensing && <LicenseSection licensing={licensing} />}
 
             {cityArea && stateAgg && (
               <>
@@ -578,8 +590,9 @@ export default async function PreschoolPage({ params }) {
               <div className="side-card">
                 <h3>Visit first, decide after</h3>
                 <p>
-                  Ask about tuition, hours, availability and the daily
-                  routine — none of those are published on this site, and
+                  Ask about tuition, availability and the daily
+                  routine — none of those are published on this site
+                  {licensing ? "(hours, where listed, come from the state license record on this page)" : "(hours are not published here either)"}, and
                   only the school can answer them.
                 </p>
               </div>
