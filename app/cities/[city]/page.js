@@ -13,6 +13,7 @@ import {
   faqPageNode,
   findCity,
   formatNumber,
+  getAggregates,
   getPreschoolsByCity,
   jsonLdGraph,
   pageMeta,
@@ -51,6 +52,11 @@ export default async function CityPage({ params }) {
   const schools = getPreschoolsByCity(found.city, found.state, 50);
   const totalPrek = schools.reduce((s, x) => s + (x.prek || 0), 0);
   const top = schools[0];
+  const agg = getAggregates();
+  const totalSchools = agg?.total || 55327;
+  const prekOnly = agg?.prekOnly || 0;
+  const centers = agg?.earlyChildhoodCenters || 0;
+  const topLabel = top ? (top.src === "hs" ? "funded slots" : "pre-K pupils") : "";
 
   const faqs = [
     {
@@ -60,12 +66,12 @@ export default async function CityPage({ params }) {
     {
       q: `What is the largest pre-K program in ${display}?`,
       a: top
-        ? `The largest pre-K program in ${display} by enrollment is ${top.name}, with ${formatNumber(top.prek)} pre-K pupils out of ${formatNumber(top.total)} pupils in total, teaching grades ${top.lowestGrade} to ${top.highestGrade}.`
+        ? `The largest pre-K program in ${display} by enrollment is ${top.name}, with ${formatNumber(top.prek)} ${topLabel}${top.total != null ? ` out of ${formatNumber(top.total)} pupils in total` : ""}, teaching grades ${top.lowestGrade} to ${top.highestGrade}.`
         : `Preschool listings for ${display} are loading — check back shortly.`,
     },
     {
       q: `Are these standalone preschools?`,
-      a: `Most are not. Across the directory, only 72 of the 12,882 schools teach pre-K only and 1,611 are dedicated early-childhood centers; most are private schools that also run a pre-K program. Each school page says honestly what kind of school it is.`,
+      a: `Most are not. Across the directory, ${formatNumber(prekOnly)} of the ${formatNumber(totalSchools)} schools teach pre-K only and ${formatNumber(centers)} are dedicated early-childhood centers; most are schools that also run a pre-K program. Each school page says honestly what kind of school it is.`,
     },
     {
       q: `Does this page show tuition or hours?`,
@@ -118,7 +124,7 @@ export default async function CityPage({ params }) {
           <h1>Preschools in {display}</h1>
           <p className="sub">
             {formatNumber(found.count)} preschools in this directory · top
-            program: {top ? `${top.name} (${formatNumber(top.prek)} pre-K pupils)` : "—"}
+            program: {top ? `${top.name} (${formatNumber(top.prek)} ${topLabel})` : "—"}
           </p>
         </div>
       </div>
@@ -142,8 +148,10 @@ export default async function CityPage({ params }) {
                 .
               </p>
               <span className="answer-src">
-                Source: National Center for Education Statistics, Private
-                School Universe Survey ({DATA_DATES.nces})
+                Sources: National Center for Education Statistics, Private
+                School Universe Survey and Common Core of Data (
+                {DATA_DATES.nces}); Head Start, U.S. Department of Health
+                and Human Services ({DATA_DATES.hs})
               </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
@@ -153,7 +161,7 @@ export default async function CityPage({ params }) {
               </div>
               <div className="stat-card">
                 <strong><StatCounter value={totalPrek} /></strong>
-                <span>pre-K pupils in the {schools.length} largest programs shown</span>
+                <span>pre-K pupils / funded slots in the {schools.length} largest programs shown</span>
               </div>
             </div>
 
@@ -161,7 +169,7 @@ export default async function CityPage({ params }) {
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr><th>#</th><th>School</th><th className="num">Pre-K pupils</th><th className="num">Total pupils</th><th>Grades</th></tr>
+                  <tr><th>#</th><th>School</th><th className="num">Pre-K pupils / slots</th><th className="num">Total pupils</th><th>Grades</th></tr>
                 </thead>
                 <tbody>
                   {schools.map((s, i) => (
@@ -190,9 +198,12 @@ export default async function CityPage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="city-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: National Center for Education Statistics, Private
-              School Universe Survey ({DATA_DATES.nces}). Private schools
-              only. Some schools may have closed since the survey.
+              Sources: National Center for Education Statistics, Private
+              School Universe Survey and Common Core of Data (
+              {DATA_DATES.nces}); Head Start, U.S. Department of Health
+              and Human Services ({DATA_DATES.hs}). Head Start figures are
+              funded slots, not pupils. Some schools may have closed since
+              the data was collected.
             </p>
           </article>
 

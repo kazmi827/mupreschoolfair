@@ -1,18 +1,22 @@
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import { getAggregates, formatNumber } from "@/lib/preschools";
+
+const AGG = getAggregates() || {};
+const TOTAL = AGG.total || 55327;
 
 export const metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://mypreschoolfair.com"
   ),
-  title: "My Preschool Fair — 12,882 Preschools & Pre-K Programs Across the US",
+  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
   description:
-    "Search 12,882 preschools and pre-K programs across the US — 603,091 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
+    "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "My Preschool Fair — 12,882 Preschools & Pre-K Programs Across the US",
+    title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
     description:
-      "Search 12,882 preschools and pre-K programs across the US — 603,091 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
+      "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
     url: "/",
     type: "website",
   },
@@ -49,9 +53,11 @@ export default function RootLayout({ children }) {
                   My Preschool <span>Fair</span>
                 </div>
                 <p style={{ marginTop: 10 }}>
-                  A directory of 12,882 private preschools and pre-K programs
-                  across the US, from the National Center for Education
-                  Statistics Private School Universe Survey, 2023–24.
+                  A directory of {formatNumber(TOTAL)} preschools and pre-K
+                  programs across the US — private and public schools from
+                  the National Center for Education Statistics, 2023–24,
+                  and Head Start centers from the U.S. Department of
+                  Health and Human Services, December 2026.
                 </p>
               </div>
               <div>
@@ -88,7 +94,8 @@ export default function RootLayout({ children }) {
                 © {new Date().getFullYear()} My Preschool Fair. All rights reserved.
               </span>
               <span>
-                Data: NCES Private School Universe Survey, 2023–24. Always
+                Data: NCES Private School Universe Survey and Common Core
+                of Data, 2023–24; Head Start, December 2026. Always
                 confirm current enrollment, hours and availability directly
                 with the school.
               </span>

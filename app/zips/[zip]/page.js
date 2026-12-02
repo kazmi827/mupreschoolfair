@@ -1,0 +1,224 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Faq from "@/components/Faq";
+import Reveal from "@/components/Reveal";
+import StatCounter from "@/components/StatCounter";
+import InquiryForm from "@/components/InquiryForm";
+import {
+  DATA_DATES,
+  SITE_URL,
+  STATE_NAMES,
+  breadcrumbNodes,
+  cityUrl,
+  collectionPageNode,
+  faqPageNode,
+  findZip,
+  formatNumber,
+  getAggregates,
+  getPreschoolsByZip,
+  jsonLdGraph,
+  pageMeta,
+  parseZipParam,
+  preschoolUrl,
+  seoTitle,
+  titleCase,
+} from "@/lib/preschools";
+
+export const revalidate = 86400;
+export const dynamicParams = true;
+
+export async function generateMetadata({ params }) {
+  const { zip } = await params;
+  const parsed = parseZipParam(zip);
+  if (!parsed) return {};
+  const found = findZip(parsed.zip);
+  if (!found) return {};
+  const title = seoTitle(
+    `Preschools in ZIP ${found.zip}`,
+    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
+  );
+  const desc = `${formatNumber(found.count)} preschools and pre-K programs in ZIP code ${found.zip}, ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
+  return pageMeta(`/zips/${found.zip}`, { title, description: desc.slice(0, 160) });
+}
+
+export default async function ZipPage({ params }) {
+  const { zip } = await params;
+  const parsed = parseZipParam(zip);
+  if (!parsed) notFound();
+  const found = findZip(parsed.zip);
+  if (!found) notFound();
+  const stateName = STATE_NAMES[found.state] || found.state;
+  const schools = getPreschoolsByZip(found.zip, 50);
+  const top = schools[0];
+  const topLabel = top ? (top.src === "hs" ? "funded slots" : "pre-K pupils") : "";
+  const agg = getAggregates();
+  const totalSchools = agg?.total || 55327;
+  const prekOnly = agg?.prekOnly || 0;
+  const centers = agg?.earlyChildhoodCenters || 0;
+  const topCity = top ? titleCase(top.city) : null;
+
+  const faqs = [
+    {
+      q: `How many preschools are in ZIP code ${found.zip}?`,
+      a: `ZIP code ${found.zip} has ${formatNumber(found.count)} preschools and pre-K programs in this directory, in ${stateName}. The table below lists the ${schools.length} largest by pre-K enrollment.`,
+    },
+    {
+      q: `What is the largest pre-K program in ZIP code ${found.zip}?`,
+      a: top
+        ? `The largest pre-K program in ZIP code ${found.zip} by enrollment is ${top.name}, with ${formatNumber(top.prek)} ${topLabel}${top.total != null ? ` out of ${formatNumber(top.total)} pupils in total` : ""}, teaching grades ${top.lowestGrade} to ${top.highestGrade}.`
+        : `Preschool listings for ZIP code ${found.zip} are loading — check back shortly.`,
+    },
+    {
+      q: `Are these standalone preschools?`,
+      a: `Most are not. Across the directory, ${formatNumber(prekOnly)} of the ${formatNumber(totalSchools)} schools teach pre-K only and ${formatNumber(centers)} are dedicated early-childhood centers; most are schools that also run a pre-K program. Each school page says honestly what kind of school it is.`,
+    },
+    {
+      q: `Does this page show tuition or hours?`,
+      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not in the source data, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
+    },
+    {
+      q: `How do I request a tour at a ZIP ${found.zip} preschool?`,
+      a: `Open a school page from the table below and fill in the tour-request form with your name, phone number, your child's age and when you would like to start. The school will contact you to arrange a visit.`,
+    },
+  ];
+
+  const pagePath = `/zips/${found.zip}`;
+  const jsonLd = jsonLdGraph([
+    breadcrumbNodes([
+      { name: "Home", url: "/" },
+      { name: "Preschools by ZIP code", url: "/zips" },
+      { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
+      { name: `Preschools in ZIP ${found.zip}` },
+    ]),
+    collectionPageNode({
+      pagePath,
+      name: `Preschools in ZIP ${found.zip}`,
+      description: `${formatNumber(found.count)} preschools in ZIP ${found.zip}, ${stateName}.`,
+      itemList: {
+        "@type": "ItemList",
+        "@id": `${SITE_URL}${pagePath}#schools`,
+        name: `Largest pre-K programs in ZIP ${found.zip}`,
+        itemListElement: schools.slice(0, 20).map((s, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: `${SITE_URL}${preschoolUrl(s)}`,
+          name: s.name,
+        })),
+      },
+    }),
+    faqPageNode(faqs),
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <div className="page-head">
+        <div className="container">
+          <p className="breadcrumbs">
+            <Link href="/">Home</Link> / <Link href="/zips">ZIP Codes</Link> /{" "}
+            <Link href={`/states/${found.state}`}>{stateName}</Link> / Preschools in ZIP {found.zip}
+          </p>
+          <h1>Preschools in ZIP {found.zip}</h1>
+          <p className="sub">
+            {formatNumber(found.count)} preschools in this directory ·{" "}
+            {stateName}
+            {topCity ? ` · largest program in ${topCity}` : ""} · top
+            program: {top ? `${top.name} (${formatNumber(top.prek)} ${topLabel})` : "—"}
+          </p>
+        </div>
+      </div>
+
+      <section className="section">
+        <div className="container detail-grid">
+          <article className="prose">
+            <div className="answer-box">
+              <span className="answer-label">The short answer</span>
+              <p>
+                <strong>ZIP code {found.zip}</strong> in {stateName} has{" "}
+                <strong>{formatNumber(found.count)} preschools</strong> in
+                this directory
+                {top && (
+                  <>
+                    . The largest pre-K program is{" "}
+                    <Link href={preschoolUrl(top)}>{top.name}</Link>, with{" "}
+                    {formatNumber(top.prek)} {topLabel}
+                  </>
+                )}
+                .
+              </p>
+              <span className="answer-src">
+                Sources: National Center for Education Statistics, Private
+                School Universe Survey and Common Core of Data (
+                {DATA_DATES.nces}); Head Start, U.S. Department of Health
+                and Human Services ({DATA_DATES.hs})
+              </span>
+            </div>
+            <div className="stat-grid" style={{ marginBottom: 8 }}>
+              <div className="stat-card accent">
+                <strong><StatCounter value={found.count} /></strong>
+                <span>preschools in this directory</span>
+              </div>
+              <div className="stat-card">
+                <strong>{stateName}</strong>
+                <span>state for ZIP {found.zip}</span>
+              </div>
+            </div>
+
+            <h2>Top {schools.length} preschools in ZIP {found.zip} by pre-K enrollment</h2>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>#</th><th>School</th><th>City</th><th className="num">Pre-K pupils / slots</th><th className="num">Total pupils</th><th>Grades</th></tr>
+                </thead>
+                <tbody>
+                  {schools.map((s, i) => (
+                    <tr key={s.slug}>
+                      <td>{i + 1}</td>
+                      <td><Link href={preschoolUrl(s)}>{s.name}</Link></td>
+                      <td><Link href={cityUrl(s.city, s.state)}>{titleCase(s.city)}</Link></td>
+                      <td className="num">{formatNumber(s.prek)}</td>
+                      <td className="num">{formatNumber(s.total)}</td>
+                      <td>{s.lowestGrade} – {s.highestGrade}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p>
+              Showing the {schools.length} largest pre-K programs in ZIP{" "}
+              {found.zip} by pre-K enrollment. The directory holds{" "}
+              {formatNumber(found.count)} ZIP {found.zip} preschools in total.
+            </p>
+            <p>
+              <Link href={`/states/${found.state}`}>
+                See all preschools in {stateName} →
+              </Link>
+            </p>
+
+            <h2>Frequently asked questions</h2>
+            <Faq items={faqs} idPrefix="zip-faq" />
+            <p className="data-note" style={{ marginTop: 16 }}>
+              Sources: National Center for Education Statistics, Private
+              School Universe Survey and Common Core of Data (
+              {DATA_DATES.nces}); Head Start, U.S. Department of Health
+              and Human Services ({DATA_DATES.hs}). Head Start figures are
+              funded slots, not pupils. Some schools may have closed since
+              the data was collected.
+            </p>
+          </article>
+
+          <aside>
+            <div className="sticky-form">
+              <Reveal aboveFold>
+                <InquiryForm title={`Request a tour in ZIP ${found.zip}`} />
+              </Reveal>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}

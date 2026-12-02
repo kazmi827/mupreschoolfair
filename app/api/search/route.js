@@ -1,22 +1,31 @@
 import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
-import { getPreschool, slugify } from "@/lib/preschools";
+import { getPreschool, slugify, STATE_CODES } from "@/lib/preschools";
 
 // Server-side search: match the query against index slugs by substring,
 // then load ONLY the shards that contain matches. The full index is
 // never sent to the client. Up to 20 results.
+// The single index.json is gone — the index is 51 per-state
+// index-<ST>.json files, merged here.
 const DATA_DIR = path.join(process.cwd(), "lib", "preschools-data");
 let indexCache = null;
 let shardCache = {};
 
 function loadIndex() {
   if (indexCache) return indexCache;
-  try {
-    indexCache = JSON.parse(fs.readFileSync(path.join(DATA_DIR, "index.json"), "utf-8"));
-  } catch {
-    indexCache = {};
+  const merged = {};
+  for (const st of STATE_CODES) {
+    try {
+      const map = JSON.parse(
+        fs.readFileSync(path.join(DATA_DIR, `index-${st}.json`), "utf-8")
+      );
+      Object.assign(merged, map);
+    } catch {
+      // A missing per-state index just contributes nothing.
+    }
   }
+  indexCache = merged;
   return indexCache;
 }
 

@@ -13,6 +13,7 @@ import {
   collectionPageNode,
   faqPageNode,
   formatNumber,
+  getAggregates,
   getPreschoolsByState,
   getStateStats,
   jsonLdGraph,
@@ -49,17 +50,22 @@ export default async function StatePage({ params }) {
   const rank = ranked.findIndex((s) => s.state === code) + 1;
   const top = schools[0];
   const topCity = stats.topCities?.[0];
-  const share = ((stats.count / 12882) * 100).toFixed(1);
+  const agg = getAggregates();
+  const totalSchools = agg?.total || 55327;
+  const prekOnly = agg?.prekOnly || 0;
+  const centers = agg?.earlyChildhoodCenters || 0;
+  const share = ((stats.count / totalSchools) * 100).toFixed(1);
+  const topLabel = top ? (top.src === "hs" ? "funded slots" : "pre-K pupils") : "";
 
   const faqs = [
     {
       q: `How many preschools are in ${name}?`,
-      a: `${name} has ${formatNumber(stats.count)} preschools and pre-K programs in this directory — about ${share}% of the 12,882 nationwide — with ${formatNumber(stats.prekPupils)} pre-K pupils in total. That puts ${name} at #${rank} of 51 states by preschool count.`,
+      a: `${name} has ${formatNumber(stats.count)} preschools and pre-K programs in this directory — about ${share}% of the ${formatNumber(totalSchools)} nationwide — with ${formatNumber(stats.prekPupils)} pre-K pupils in total. That puts ${name} at #${rank} of 51 states by preschool count. The breakdown is ${formatNumber(stats.pss || 0)} private schools, ${formatNumber(stats.ccd || 0)} public schools with pre-K, and ${formatNumber(stats.hs || 0)} Head Start centers.`,
     },
     {
       q: `What is the largest pre-K program in ${name}?`,
       a: top
-        ? `The largest pre-K program in ${name} by enrollment is ${top.name} of ${titleCase(top.city)}, with ${formatNumber(top.prek)} pre-K pupils out of ${formatNumber(top.total)} pupils in total, teaching grades ${top.lowestGrade} to ${top.highestGrade}.`
+        ? `The largest pre-K program in ${name} by enrollment is ${top.name} of ${titleCase(top.city)}, with ${formatNumber(top.prek)} ${topLabel}${top.total != null ? ` out of ${formatNumber(top.total)} pupils in total` : ""}, teaching grades ${top.lowestGrade} to ${top.highestGrade}.`
         : `Preschool listings for ${name} are loading — check back shortly.`,
     },
     {
@@ -70,7 +76,7 @@ export default async function StatePage({ params }) {
     },
     {
       q: `Are these standalone preschools?`,
-      a: `Most are not. Across the directory, only 72 of the 12,882 schools teach pre-K only and 1,611 are dedicated early-childhood centers; most are private schools that also run a pre-K program. Each school page says honestly what kind of school it is.`,
+      a: `Most are not. Across the directory, ${formatNumber(prekOnly)} of the ${formatNumber(totalSchools)} schools teach pre-K only and ${formatNumber(centers)} are dedicated early-childhood centers; most are schools that also run a pre-K program. Each school page says honestly what kind of school it is.`,
     },
     {
       q: `Does this page show tuition or hours?`,
@@ -138,15 +144,16 @@ export default async function StatePage({ params }) {
                   <>
                     . The largest pre-K program is{" "}
                     <Link href={preschoolUrl(top)}>{top.name}</Link> of{" "}
-                    {titleCase(top.city)}, with {formatNumber(top.prek)} pre-K
-                    pupils
+                    {titleCase(top.city)}, with {formatNumber(top.prek)} {topLabel}
                   </>
                 )}
                 .
               </p>
               <span className="answer-src">
-                Source: National Center for Education Statistics, Private
-                School Universe Survey ({DATA_DATES.nces})
+                Sources: National Center for Education Statistics, Private
+                School Universe Survey and Common Core of Data (
+                {DATA_DATES.nces}); Head Start, U.S. Department of Health
+                and Human Services ({DATA_DATES.hs})
               </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
@@ -164,18 +171,34 @@ export default async function StatePage({ params }) {
               </div>
               <div className="stat-card">
                 <strong>{share}%</strong>
-                <span>of all 12,882 preschools</span>
+                <span>of all {formatNumber(totalSchools)} preschools</span>
+              </div>
+              <div className="stat-card">
+                <strong>{formatNumber(stats.pss || 0)}</strong>
+                <span>private schools</span>
+              </div>
+              <div className="stat-card">
+                <strong>{formatNumber(stats.ccd || 0)}</strong>
+                <span>public schools with pre-K</span>
+              </div>
+              <div className="stat-card">
+                <strong>{formatNumber(stats.hs || 0)}</strong>
+                <span>Head Start centers</span>
               </div>
             </div>
 
             <h2>How many preschools are in {name}?</h2>
             <p className="lead">
               {name} is home to <strong>{formatNumber(stats.count)}</strong>{" "}
-              of the 12,882 preschools in this directory, enrolling{" "}
+              of the {formatNumber(totalSchools)} preschools in this directory, enrolling{" "}
               <strong>{formatNumber(stats.prekPupils)} pre-K pupils</strong>.
               That is about <strong>{share}% of all the preschools</strong>{" "}
               tracked here, which puts {name} at{" "}
-              <strong>#{rank} of 51 states</strong> by preschool count.
+              <strong>#{rank} of 51 states</strong> by preschool count. The
+              breakdown is <strong>{formatNumber(stats.pss || 0)} private
+              schools</strong>, <strong>{formatNumber(stats.ccd || 0)} public
+              schools with pre-K</strong> and <strong>
+              {formatNumber(stats.hs || 0)} Head Start centers</strong>.
             </p>
             <p>
               Preschools are not spread evenly across {name}.{" "}
@@ -201,7 +224,7 @@ export default async function StatePage({ params }) {
             <div className="table-wrap">
               <table>
                 <thead>
-                  <tr><th>#</th><th>School</th><th>City</th><th className="num">Pre-K pupils</th><th>Grades</th></tr>
+                  <tr><th>#</th><th>School</th><th>City</th><th className="num">Pre-K pupils / slots</th><th>Grades</th></tr>
                 </thead>
                 <tbody>
                   {schools.map((s, i) => (
@@ -250,11 +273,13 @@ export default async function StatePage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="state-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: National Center for Education Statistics, Private
-              School Universe Survey ({DATA_DATES.nces}). Private schools
-              only — public pre-K programs and standalone licensed daycares
-              that are not schools are not included. Some schools may have
-              closed since the survey.
+              Sources: National Center for Education Statistics, Private
+              School Universe Survey and Common Core of Data (
+              {DATA_DATES.nces}); Head Start, U.S. Department of Health
+              and Human Services ({DATA_DATES.hs}). Pre-K pupil counts
+              cover private and public schools only; Head Start figures are
+              funded slots. Some schools may have closed since the data was
+              collected.
             </p>
           </article>
 

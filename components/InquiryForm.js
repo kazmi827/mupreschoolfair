@@ -32,7 +32,7 @@ export default function InquiryForm({ preschool = null, title = "Request a tour"
           ...form,
           ...(preschool
             ? {
-                preschool_ppin: preschool.ppin,
+                preschool_ppin: preschool.id,
                 preschool_name: preschool.name,
                 preschool_slug: preschool.slug,
               }

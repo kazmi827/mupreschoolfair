@@ -8,6 +8,8 @@ import {
   DATA_DATES,
   cityUrl,
   formatNumber,
+  getAggregates,
+  getAllCities,
   getStateStats,
   getTopCities,
   jsonLdGraph,
@@ -19,32 +21,36 @@ import {
   titleCase,
 } from "@/lib/preschools";
 
-export const metadata = pageMeta("/", {
-  title: "My Preschool Fair — 12,882 Preschools & Pre-K Programs Across the US",
-  description:
-    "Search 12,882 preschools and pre-K programs across the US — 603,091 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
-});
+const AGG = getAggregates() || {};
+const TOTAL = AGG.total || 55327;
+const TOTAL_PREK = AGG.totalPrekPupils || 1962616;
+const CENTERS = AGG.earlyChildhoodCenters || 14651;
+const PREK_ONLY = AGG.prekOnly || 1513;
 
-const TOTAL = 12882;
-const TOTAL_PREK = 603091;
-const CENTERS = 1611;
+const CITIES_COUNT = getAllCities(2).length;
+
+export const metadata = pageMeta("/", {
+  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
+  description:
+    "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
+});
 
 const FAQS = [
   {
     q: "How many preschools are listed on My Preschool Fair?",
-    a: "12,882 private schools with a pre-K program across 51 states, with 603,091 pre-K pupils in total. The list comes from the National Center for Education Statistics Private School Universe Survey, 2023–24 school year.",
+    a: "55,327 preschools and pre-K programs across 51 states: 12,882 private schools with a pre-K program, 29,405 public schools with pre-K, and 13,040 Head Start centers, with 1,962,616 pre-K pupils in total (private + public). Head Start adds 570,646 funded slots. The private and public lists come from the National Center for Education Statistics, 2023–24 school year; Head Start centers come from the U.S. Department of Health and Human Services, December 2026.",
   },
   {
     q: "Are these all standalone preschools?",
-    a: "No — and that matters. Only 72 of the 12,882 schools teach pre-K only, and 1,611 are dedicated early-childhood centers. Most are private schools that run a pre-K program alongside kindergarten and higher grades. Each school page says honestly what kind of school it is.",
+    a: "No — and that matters. Only 1,513 of the 55,327 schools teach pre-K only, and 14,651 are dedicated early-childhood centers. Most are schools that run a pre-K program alongside kindergarten and higher grades. Each school page says honestly what kind of school it is.",
   },
   {
     q: "Does the site list public pre-K programs or daycares?",
-    a: "No. The directory covers private schools only. Public pre-K programs and standalone licensed daycares that are not schools are not in this survey, so they are not listed here.",
+    a: "Yes — the directory covers private schools with pre-K, public schools with pre-K enrollment, and Head Start / Early Head Start centers. Standalone licensed daycares that are not schools are not listed.",
   },
   {
     q: "Does the site show tuition, hours or ratings?",
-    a: "No. The survey does not include tuition, hours, curriculum, capacity, a website, ratings or reviews, so none of those are shown anywhere on this site. Confirm them directly with the school — the tour-request form on each school page is the way to start that conversation.",
+    a: "No. The sources do not include tuition, hours, curriculum, capacity, a website, ratings or reviews, so none of those are shown anywhere on this site. Confirm them directly with the school — the tour-request form on each school page is the way to start that conversation.",
   },
   {
     q: "How do I request a tour?",
@@ -52,7 +58,7 @@ const FAQS = [
   },
   {
     q: "How current is the data?",
-    a: "The data is the 2023–24 school year survey, the latest available. The survey runs every two years and the next release arrives in spring 2027. Some schools may have closed since the survey — always confirm with the school before visiting.",
+    a: "The private and public school data is the 2023–24 school year survey, the latest available. The survey runs every two years and the next release arrives in spring 2027. Head Start center data is December 2026 and refreshes daily. Some schools may have closed since the data was collected — always confirm with the school before visiting.",
   },
 ];
 
@@ -85,14 +91,14 @@ export default function HomePage() {
       <section className="hero">
         <div className="container">
           <span className="hero-eyebrow">
-            <span className="dot" /> 12,882 preschools · 603,091 pre-K pupils · 51 states
+            <span className="dot" /> {formatNumber(TOTAL)} preschools · {formatNumber(TOTAL_PREK)} pre-K pupils · 51 states
           </span>
           <h1>
             Find the right <span className="accent">preschool</span> for your
             child
           </h1>
           <p className="hero-sub">
-            Search private preschools and pre-K programs across the US by
+            Search preschools and pre-K programs across the US by
             school name, city or ZIP. Compare real enrollment numbers, then
             request a tour — free for parents, always.
           </p>
@@ -117,7 +123,7 @@ export default function HomePage() {
           </div>
           <ul className="hero-badges">
             <li>Real enrollment data, not listings</li>
-            <li>Private schools with a pre-K program</li>
+            <li>Private, public &amp; Head Start programs</li>
             <li>Free tour requests for parents</li>
           </ul>
         </div>
@@ -129,8 +135,8 @@ export default function HomePage() {
             <span className="eyebrow">Browse by state</span>
             <h2>Preschools in every state</h2>
             <p className="lede">
-              California leads with {formatNumber(states[0]?.count || 0)}{" "}
-              preschools, followed by Texas and Florida. Pick a state to see
+              {states[0]?.name} leads with {formatNumber(states[0]?.count || 0)}{" "}
+              preschools, followed by {states[1]?.name} and {states[2]?.name}. Pick a state to see
               its top cities and largest pre-K programs.
             </p>
           </div>
@@ -174,9 +180,9 @@ export default function HomePage() {
             <span className="eyebrow">Browse by city</span>
             <h2>Cities with the most preschools</h2>
             <p className="lede">
-              Chicago has the most preschools of any US city in this
+              {titleCase(topCities[0]?.city || "")} has the most preschools of any US city in this
               directory — {formatNumber(topCities[0]?.count || 0)} — followed
-              by Houston and Brooklyn.
+              by {titleCase(topCities[1]?.city || "")} and {titleCase(topCities[2]?.city || "")}.
             </p>
           </div>
           <div className="chip-grid">
@@ -186,7 +192,7 @@ export default function HomePage() {
               </Link>
             ))}
             <Link className="chip" href="/cities">
-              All top 500 cities →
+              All {formatNumber(CITIES_COUNT)} cities →
             </Link>
           </div>
         </div>
@@ -228,25 +234,26 @@ export default function HomePage() {
               invented, and nothing is hidden behind a paywall.
             </p>
             <p>
-              That honesty has a limit worth knowing: most of the 12,882
-              schools are private schools that also run a pre-K, not
-              standalone preschools. Only 72 teach pre-K only and 1,611 are
+              That honesty has a limit worth knowing: most of the {formatNumber(TOTAL)}{" "}
+              schools are schools that also run a pre-K, not
+              standalone preschools. Only {formatNumber(PREK_ONLY)} teach pre-K only and {formatNumber(CENTERS)} are
               dedicated early-childhood centers. Each school page says which
               kind it is, so you are never misled.
             </p>
             <p>
               Tuition, hours, curriculum, capacity, websites, ratings and
-              reviews are not in the survey data, so they are never shown
+              reviews are not in the source data, so they are never shown
               here. The tour request is how you get those answers — straight
               from the school.
             </p>
             <h2 id="faq">Frequently asked questions</h2>
             <Faq items={FAQS} idPrefix="home-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: National Center for Education Statistics, Private
-              School Universe Survey ({DATA_DATES.nces}). Private schools
-              only — public pre-K programs and standalone licensed daycares
-              that are not schools are not included.
+              Sources: National Center for Education Statistics, Private
+              School Universe Survey and Common Core of Data (
+              {DATA_DATES.nces}); Head Start, U.S. Department of Health
+              and Human Services ({DATA_DATES.hs}). Head Start figures are
+              funded slots, not pupils.
             </p>
           </article>
           <aside>
