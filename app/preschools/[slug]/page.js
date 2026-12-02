@@ -4,6 +4,9 @@ import Faq from "@/components/Faq";
 import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
+import SchoolMap from "@/components/SchoolMap";
+import GuideSections from "@/components/GuideSections";
+import { AreaContext, DataDepthTable } from "@/components/DepthSections";
 import {
   DATA_DATES,
   SITE_URL,
@@ -15,6 +18,8 @@ import {
   formatNumber,
   formatPhone,
   getAggregates,
+  getAreaStats,
+  getDepth,
   getPreschool,
   getPreschoolsByCity,
   getPreschoolsByState,
@@ -125,7 +130,33 @@ export default async function PreschoolPage({ params }) {
   const kind = schoolKind(s);
   const label = prekLabel(s);
   const source = SOURCE_INFO[s.src] || SOURCE_INFO.pss;
-  const nearby = getPreschoolsByCity(s.city, s.state, 50).filter((x) => x.slug !== s.slug).slice(0, 8);
+  // Depth enrichment (v3): per-school fields + per-area medians.
+  // Missing values stay missing — never invented.
+  const depth = getDepth(s.slug);
+  const areaStats = getAreaStats(s.state);
+  const citySchools = getPreschoolsByCity(s.city, s.state, 50);
+  const nearby = citySchools.filter((x) => x.slug !== s.slug).slice(0, 8);
+  // City centroid for the map fallback: average of nearby schools that
+  // have real coordinates in the depth data; null when none do.
+  let cityLat = null;
+  let cityLng = null;
+  {
+    let sumLat = 0;
+    let sumLng = 0;
+    let n = 0;
+    for (const x of citySchools) {
+      const d = getDepth(x.slug);
+      if (d && d.lat != null && d.lng != null) {
+        sumLat += d.lat;
+        sumLng += d.lng;
+        n += 1;
+      }
+    }
+    if (n > 0) {
+      cityLat = Math.round((sumLat / n) * 10000) / 10000;
+      cityLng = Math.round((sumLng / n) * 10000) / 10000;
+    }
+  }
   const nearbySlugs = new Set(nearby.map((x) => x.slug));
   const inState = getPreschoolsByState(s.state, 50)
     .filter((x) => x.slug !== s.slug && !nearbySlugs.has(x.slug))
@@ -189,8 +220,122 @@ export default async function PreschoolPage({ params }) {
           },
         ];
 
+  // Data-driven FAQs only (at most 2, only when the underlying data exists).
+  const cityRow = areaStats?.cities?.[s.city] || null;
+  if (depth?.ratio != null) {
+    faqs.push({
+      q: "What is the student-teacher ratio?",
+      a: `${s.name} has a student-teacher ratio of ${depth.ratio} pupils per teacher, computed from the survey's teacher count; it is pupils per full-time-equivalent teacher.`,
+    });
+  }
+  if (cityRow) {
+    const cityName = titleCase(s.city);
+    let compareAnswer;
+    if (s.src === "hs") {
+      compareAnswer =
+        `${s.name} is one of ${formatNumber(cityRow.n)} preschools in ${cityName}` +
+        (cityRow.medSlots != null
+          ? `, and the median Head Start center there has ${formatNumber(cityRow.medSlots)} funded slots (this center has ${formatNumber(s.prek)}).`
+          : ".") +
+        " Funded slots are places the program is funded to fill, not enrolled pupils, so they are not compared with pupil counts.";
+    } else {
+      const parts = [`${s.name} is one of ${formatNumber(cityRow.n)} preschools in ${cityName}`];
+      if (cityRow.medPrek != null)
+        parts.push(`the median school there has ${formatNumber(cityRow.medPrek)} pre-K pupils (this school has ${formatNumber(s.prek)})`);
+      if (cityRow.medTotal != null && s.total != null)
+        parts.push(`the median school has ${formatNumber(cityRow.medTotal)} pupils in total (this school has ${formatNumber(s.total)})`);
+      if (cityRow.medRatio != null && depth?.ratio != null)
+        parts.push(`the median student-teacher ratio is ${cityRow.medRatio} pupils per teacher (this school is ${depth.ratio})`);
+      compareAnswer = `${parts.join("; ")}. Medians are computed from this directory's own data for ${cityName}.`;
+    }
+    faqs.push({
+      q: `How does this school compare with other preschools in ${titleCase(s.city)}?`,
+      a: compareAnswer,
+    });
+  }
+
   const pagePath = preschoolUrl(s);
   const type = jsonLdType(s);
+  // Depth-table props, adapted to the DepthSections contract. Free and
+  // reduced lunch are separate fields in the source files only as a
+  // combined share (frl), so the separate fields stay null.
+  const prekSharePct =
+    s.src !== "hs" && s.total
+      ? Math.round((s.prek / s.total) * 1000) / 10
+      : null;
+  const depthForTable = {
+    ratio: depth?.ratio ?? null,
+    grades: depth?.grades ?? null,
+    freeLunchPct: null,
+    reducedLunchPct: null,
+    freeReducedLunchPct: depth?.frl ?? null,
+    prekSharePct,
+  };
+  const hasDepthRows =
+    depthForTable.ratio != null ||
+    (depthForTable.grades && Object.keys(depthForTable.grades).length > 0) ||
+    depthForTable.freeReducedLunchPct != null ||
+    prekSharePct != null;
+  // Area comparison: Head Start prek is funded slots, NOT pupils, so its
+  // pupil medians are nulled in both the area row and the state aggregate
+  // — slots are never compared with a pupil median.
+  const isHs = s.src === "hs";
+  const countyRow =
+    s.county && areaStats?.counties?.[s.county]
+      ? areaStats.counties[s.county]
+      : null;
+  const stateAgg = areaStats
+    ? {
+        state: s.state,
+        schoolCount: areaStats.total.n,
+        medianPrek: isHs ? null : areaStats.total.medPrek,
+        medianTotal: isHs ? null : areaStats.total.medTotal,
+        medianRatio: areaStats.total.medRatio,
+      }
+    : null;
+  const areaSchool = {
+    name: s.name,
+    src: s.src,
+    city: s.city,
+    state: s.state,
+    prek: s.prek,
+    total: s.total,
+    ratio: depth?.ratio ?? null,
+  };
+  const cityArea = cityRow
+    ? {
+        scope: "city",
+        scopeName: s.city,
+        schoolCount: cityRow.n,
+        medianPrek: isHs ? null : cityRow.medPrek,
+        medianTotal: isHs ? null : cityRow.medTotal,
+        medianRatio: cityRow.medRatio,
+      }
+    : null;
+  const countyArea = countyRow
+    ? {
+        scope: "county",
+        scopeName: s.county,
+        schoolCount: countyRow.n,
+        medianPrek: isHs ? null : countyRow.medPrek,
+        medianTotal: isHs ? null : countyRow.medTotal,
+        medianRatio: countyRow.medRatio,
+      }
+    : null;
+  const guideSchool = {
+    name: s.name,
+    src: s.src,
+    city: s.city,
+    state: s.state,
+    programType: s.programType,
+    lowestGrade: s.lowestGrade,
+    highestGrade: s.highestGrade,
+    prek: s.prek,
+    total: s.total,
+    ages: s.ages,
+    grantee: s.grantee,
+    ratio: depth?.ratio ?? null,
+  };
   const jsonLd = jsonLdGraph([
     breadcrumbNodes([
       { name: "Home", url: "/" },
@@ -211,6 +356,15 @@ export default async function PreschoolPage({ params }) {
         addressCountry: "US",
       },
       ...(s.phone ? { telephone: formatPhone(s.phone) } : {}),
+      ...(depth?.lat != null && depth?.lng != null
+        ? {
+            geo: {
+              "@type": "GeoCoordinates",
+              latitude: depth.lat,
+              longitude: depth.lng,
+            },
+          }
+        : {}),
     },
     faqPageNode(faqs),
   ]);
@@ -313,6 +467,46 @@ export default async function PreschoolPage({ params }) {
                 before visiting.
               </p>
             </div>
+
+            <h2>Where is this school?</h2>
+            <SchoolMap
+              lat={depth?.lat ?? null}
+              lng={depth?.lng ?? null}
+              name={s.name}
+              address={titleCase(s.address)}
+              city={titleCase(s.city)}
+              state={s.state}
+              zip={s.zip}
+              cityLat={cityLat}
+              cityLng={cityLng}
+            />
+
+            {hasDepthRows && (
+              <>
+                <h2>Enrollment detail</h2>
+                <DataDepthTable
+                  school={{ src: s.src, prek: s.prek, total: s.total }}
+                  depth={depthForTable}
+                />
+              </>
+            )}
+
+            {cityArea && stateAgg && (
+              <>
+                <h2>How does this school compare in {titleCase(s.city)}?</h2>
+                <AreaContext school={areaSchool} area={cityArea} stateAgg={stateAgg} />
+              </>
+            )}
+
+            {countyArea && stateAgg && (
+              <>
+                <h2>How does this school compare in {titleCase(s.county)}?</h2>
+                <AreaContext school={areaSchool} area={countyArea} stateAgg={stateAgg} />
+              </>
+            )}
+
+            <h2>Planning a visit</h2>
+            <GuideSections school={guideSchool} />
 
             {nearby.length > 0 && (
               <>
