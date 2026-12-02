@@ -218,9 +218,9 @@ export function AreaContext({ school, area, stateAgg }) {
               {compareRows.map((row) => (
                 <tr key={row.label}>
                   <th>{row.label}</th>
-                  <td className="num">{cell(row.mine)}</td>
-                  <td className="num">{cell(row.area)}</td>
-                  <td className="num">{cell(row.state)}</td>
+                  <td className="num" data-label="This school">{cell(row.mine)}</td>
+                  <td className="num" data-label={a.scopeName ? `${a.scopeName} median` : "Area median"}>{cell(row.area)}</td>
+                  <td className="num" data-label={st.state ? `${st.state} median` : "State median"}>{cell(row.state)}</td>
                 </tr>
               ))}
             </tbody>

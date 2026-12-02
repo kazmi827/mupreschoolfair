@@ -579,7 +579,7 @@ export default async function PreschoolPage({ params }) {
           <aside>
             <div className="sticky-form">
               <Reveal aboveFold>
-                <InquiryForm preschool={s} title={`Request a tour — ${s.name}`} />
+                <InquiryForm preschool={s} title={`Request a tour — ${s.name}`} id="tour-form" />
               </Reveal>
               <div className="side-card">
                 <h3>Visit first, decide after</h3>
@@ -594,6 +594,13 @@ export default async function PreschoolPage({ params }) {
           </aside>
         </div>
       </section>
+
+      {/* Mobile-only sticky CTA (≤880px): jumps to the tour form, which
+          sits at the bottom of the single-column layout. Desktop: hidden. */}
+      <div className="mobile-tour-cta">
+        <a className="btn" href="#tour-form">Request a tour</a>
+      </div>
+      <div className="mobile-tour-spacer" aria-hidden="true" />
     </>
   );
 }

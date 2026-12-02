@@ -4,7 +4,7 @@ import { useState } from "react";
 
 // Parent tour-request form. Posts to /api/leads; the school (if any) is
 // passed in as props so the request is tied to that preschool.
-export default function InquiryForm({ preschool = null, title = "Request a tour" }) {
+export default function InquiryForm({ preschool = null, title = "Request a tour", id = null }) {
   const [form, setForm] = useState({
     parent_name: "",
     phone: "",
@@ -54,7 +54,7 @@ export default function InquiryForm({ preschool = null, title = "Request a tour"
 
   if (status === "ok") {
     return (
-      <div className="form">
+      <div className="form" id={id || undefined}>
         <div className="form-success">
           <div className="check">✓</div>
           <h3>Request sent</h3>
@@ -69,7 +69,7 @@ export default function InquiryForm({ preschool = null, title = "Request a tour"
   }
 
   return (
-    <form className="form" onSubmit={onSubmit}>
+    <form className="form" id={id || undefined} onSubmit={onSubmit}>
       <h3>{title}</h3>
       <p>
         {preschool

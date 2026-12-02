@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const MENUS = [
   {
@@ -31,6 +31,7 @@ export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState(null);
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,11 +51,29 @@ export default function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
+  // Click/tap outside the header closes the mobile nav and any open
+  // dropdown; the toggle button and nav links already handle their own
+  // clicks (they are inside the header, so this ignores them).
+  useEffect(() => {
+    const onPointerDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("touchstart", onPointerDown, { passive: true });
+    return () => {
+      document.removeEventListener("mousedown", onPointerDown);
+      document.removeEventListener("touchstart", onPointerDown);
+    };
+  }, []);
+
   const toggleMenu = (label) =>
     setOpenMenu((cur) => (cur === label ? null : label));
 
   return (
-    <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
+    <header ref={headerRef} className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <div className="container">
         <a className="logo" href="/">
           My Preschool <span>Fair</span>

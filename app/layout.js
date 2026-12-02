@@ -1,14 +1,33 @@
 import "./globals.css";
+import { Inter } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import { getAggregates, formatNumber } from "@/lib/preschools";
 
+const inter = Inter({
+  subsets: ["latin"],
+  // All five weights are used by the stylesheet (400/500/600/700/800),
+  // so none can be dropped.
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
 const AGG = getAggregates() || {};
 const TOTAL = AGG.total || 55327;
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0b3b3a",
+};
 
 export const metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://mypreschoolfair.com"
   ),
+  verification: {
+    google: "J7NRVNA6G6MSdmiMvdZh8ilTtATFz04QeHov0Blrizw",
+  },
   // Fallback title/description only. No canonical or Open Graph here:
   // every real page sets its own canonical via pageMeta, and the 404
   // page (app/not-found.js) must NOT inherit the home canonical/title.
@@ -19,18 +38,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={inter.variable}>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet"
-        />
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add('js');`,
