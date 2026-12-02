@@ -1,0 +1,4426 @@
+{
+  "total": 12882,
+  "totalPrekPupils": 603091,
+  "earlyChildhoodCenters": 1611,
+  "prekOnly": 72,
+  "states": [
+    {
+      "state": "CA",
+      "name": "California",
+      "count": 1117,
+      "prekPupils": 52298,
+      "topCities": [
+        {
+          "city": "Los Angeles",
+          "count": 62
+        },
+        {
+          "city": "San Diego",
+          "count": 32
+        },
+        {
+          "city": "San Jose",
+          "count": 28
+        },
+        {
+          "city": "San Francisco",
+          "count": 23
+        },
+        {
+          "city": "Irvine",
+          "count": 20
+        }
+      ]
+    },
+    {
+      "state": "TX",
+      "name": "Texas",
+      "count": 1013,
+      "prekPupils": 54395,
+      "topCities": [
+        {
+          "city": "Houston",
+          "count": 121
+        },
+        {
+          "city": "Dallas",
+          "count": 65
+        },
+        {
+          "city": "San Antonio",
+          "count": 59
+        },
+        {
+          "city": "Austin",
+          "count": 54
+        },
+        {
+          "city": "Fort Worth",
+          "count": 26
+        }
+      ]
+    },
+    {
+      "state": "FL",
+      "name": "Florida",
+      "count": 1012,
+      "prekPupils": 53029,
+      "topCities": [
+        {
+          "city": "Miami",
+          "count": 96
+        },
+        {
+          "city": "Jacksonville",
+          "count": 58
+        },
+        {
+          "city": "Orlando",
+          "count": 48
+        },
+        {
+          "city": "Hialeah",
+          "count": 47
+        },
+        {
+          "city": "Tampa",
+          "count": 44
+        }
+      ]
+    },
+    {
+      "state": "IL",
+      "name": "Illinois",
+      "count": 697,
+      "prekPupils": 29085,
+      "topCities": [
+        {
+          "city": "Chicago",
+          "count": 152
+        },
+        {
+          "city": "Naperville",
+          "count": 13
+        },
+        {
+          "city": "Peoria",
+          "count": 13
+        },
+        {
+          "city": "Rockford",
+          "count": 12
+        },
+        {
+          "city": "Aurora",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "state": "PA",
+      "name": "Pennsylvania",
+      "count": 651,
+      "prekPupils": 26666,
+      "topCities": [
+        {
+          "city": "Philadelphia",
+          "count": 68
+        },
+        {
+          "city": "Pittsburgh",
+          "count": 40
+        },
+        {
+          "city": "Harrisburg",
+          "count": 16
+        },
+        {
+          "city": "Erie",
+          "count": 13
+        },
+        {
+          "city": "Lancaster",
+          "count": 12
+        }
+      ]
+    },
+    {
+      "state": "NY",
+      "name": "New York",
+      "count": 632,
+      "prekPupils": 32780,
+      "topCities": [
+        {
+          "city": "Brooklyn",
+          "count": 113
+        },
+        {
+          "city": "New York",
+          "count": 47
+        },
+        {
+          "city": "Bronx",
+          "count": 23
+        },
+        {
+          "city": "Rochester",
+          "count": 19
+        },
+        {
+          "city": "Staten Island",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "state": "NJ",
+      "name": "New Jersey",
+      "count": 476,
+      "prekPupils": 26453,
+      "topCities": [
+        {
+          "city": "Lakewood",
+          "count": 24
+        },
+        {
+          "city": "Jersey City",
+          "count": 16
+        },
+        {
+          "city": "Westfield",
+          "count": 13
+        },
+        {
+          "city": "Princeton",
+          "count": 10
+        },
+        {
+          "city": "Edison",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "WI",
+      "name": "Wisconsin",
+      "count": 476,
+      "prekPupils": 15820,
+      "topCities": [
+        {
+          "city": "Milwaukee",
+          "count": 51
+        },
+        {
+          "city": "Green Bay",
+          "count": 16
+        },
+        {
+          "city": "Madison",
+          "count": 16
+        },
+        {
+          "city": "Racine",
+          "count": 13
+        },
+        {
+          "city": "Kenosha",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "OH",
+      "name": "Ohio",
+      "count": 449,
+      "prekPupils": 19596,
+      "topCities": [
+        {
+          "city": "Cincinnati",
+          "count": 45
+        },
+        {
+          "city": "Columbus",
+          "count": 31
+        },
+        {
+          "city": "Cleveland",
+          "count": 12
+        },
+        {
+          "city": "Dayton",
+          "count": 10
+        },
+        {
+          "city": "Canton",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "VA",
+      "name": "Virginia",
+      "count": 425,
+      "prekPupils": 20879,
+      "topCities": [
+        {
+          "city": "Virginia Beach",
+          "count": 29
+        },
+        {
+          "city": "Richmond",
+          "count": 27
+        },
+        {
+          "city": "Chesapeake",
+          "count": 17
+        },
+        {
+          "city": "Alexandria",
+          "count": 16
+        },
+        {
+          "city": "Norfolk",
+          "count": 16
+        }
+      ]
+    },
+    {
+      "state": "GA",
+      "name": "Georgia",
+      "count": 383,
+      "prekPupils": 19996,
+      "topCities": [
+        {
+          "city": "Atlanta",
+          "count": 39
+        },
+        {
+          "city": "Decatur",
+          "count": 11
+        },
+        {
+          "city": "Savannah",
+          "count": 11
+        },
+        {
+          "city": "Marietta",
+          "count": 10
+        },
+        {
+          "city": "Alpharetta",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "MI",
+      "name": "Michigan",
+      "count": 362,
+      "prekPupils": 15724,
+      "topCities": [
+        {
+          "city": "Grand Rapids",
+          "count": 18
+        },
+        {
+          "city": "Ann Arbor",
+          "count": 12
+        },
+        {
+          "city": "Detroit",
+          "count": 11
+        },
+        {
+          "city": "Saginaw",
+          "count": 10
+        },
+        {
+          "city": "Bay City",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "MD",
+      "name": "Maryland",
+      "count": 354,
+      "prekPupils": 17192,
+      "topCities": [
+        {
+          "city": "Baltimore",
+          "count": 53
+        },
+        {
+          "city": "Rockville",
+          "count": 19
+        },
+        {
+          "city": "Bethesda",
+          "count": 18
+        },
+        {
+          "city": "Silver Spring",
+          "count": 15
+        },
+        {
+          "city": "Potomac",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "state": "IN",
+      "name": "Indiana",
+      "count": 319,
+      "prekPupils": 13684,
+      "topCities": [
+        {
+          "city": "Indianapolis",
+          "count": 57
+        },
+        {
+          "city": "Fort Wayne",
+          "count": 23
+        },
+        {
+          "city": "South Bend",
+          "count": 16
+        },
+        {
+          "city": "Evansville",
+          "count": 9
+        },
+        {
+          "city": "Bloomington",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "state": "MO",
+      "name": "Missouri",
+      "count": 317,
+      "prekPupils": 13518,
+      "topCities": [
+        {
+          "city": "Saint Louis",
+          "count": 53
+        },
+        {
+          "city": "Kansas City",
+          "count": 27
+        },
+        {
+          "city": "Springfield",
+          "count": 15
+        },
+        {
+          "city": "Columbia",
+          "count": 10
+        },
+        {
+          "city": "Saint Charles",
+          "count": 8
+        }
+      ]
+    },
+    {
+      "state": "WA",
+      "name": "Washington",
+      "count": 310,
+      "prekPupils": 14447,
+      "topCities": [
+        {
+          "city": "Seattle",
+          "count": 35
+        },
+        {
+          "city": "Bellevue",
+          "count": 21
+        },
+        {
+          "city": "Spokane",
+          "count": 16
+        },
+        {
+          "city": "Tacoma",
+          "count": 11
+        },
+        {
+          "city": "Bothell",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "NC",
+      "name": "North Carolina",
+      "count": 291,
+      "prekPupils": 12172,
+      "topCities": [
+        {
+          "city": "Charlotte",
+          "count": 20
+        },
+        {
+          "city": "Raleigh",
+          "count": 18
+        },
+        {
+          "city": "Durham",
+          "count": 17
+        },
+        {
+          "city": "Fayetteville",
+          "count": 14
+        },
+        {
+          "city": "Asheville",
+          "count": 10
+        }
+      ]
+    },
+    {
+      "state": "MA",
+      "name": "Massachusetts",
+      "count": 287,
+      "prekPupils": 13217,
+      "topCities": [
+        {
+          "city": "Beverly",
+          "count": 7
+        },
+        {
+          "city": "Boston",
+          "count": 7
+        },
+        {
+          "city": "Brookline",
+          "count": 7
+        },
+        {
+          "city": "Cambridge",
+          "count": 7
+        },
+        {
+          "city": "Fall River",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "state": "MN",
+      "name": "Minnesota",
+      "count": 277,
+      "prekPupils": 10305,
+      "topCities": [
+        {
+          "city": "Saint Paul",
+          "count": 19
+        },
+        {
+          "city": "Minneapolis",
+          "count": 16
+        },
+        {
+          "city": "Rochester",
+          "count": 7
+        },
+        {
+          "city": "Saint Cloud",
+          "count": 7
+        },
+        {
+          "city": "Duluth",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "state": "TN",
+      "name": "Tennessee",
+      "count": 221,
+      "prekPupils": 13294,
+      "topCities": [
+        {
+          "city": "Knoxville",
+          "count": 30
+        },
+        {
+          "city": "Nashville",
+          "count": 28
+        },
+        {
+          "city": "Memphis",
+          "count": 23
+        },
+        {
+          "city": "Chattanooga",
+          "count": 14
+        },
+        {
+          "city": "Clarksville",
+          "count": 11
+        }
+      ]
+    },
+    {
+      "state": "LA",
+      "name": "Louisiana",
+      "count": 208,
+      "prekPupils": 11156,
+      "topCities": [
+        {
+          "city": "Baton Rouge",
+          "count": 28
+        },
+        {
+          "city": "New Orleans",
+          "count": 25
+        },
+        {
+          "city": "Metairie",
+          "count": 17
+        },
+        {
+          "city": "Lafayette",
+          "count": 7
+        },
+        {
+          "city": "Shreveport",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "state": "SC",
+      "name": "South Carolina",
+      "count": 205,
+      "prekPupils": 12797,
+      "topCities": [
+        {
+          "city": "Columbia",
+          "count": 19
+        },
+        {
+          "city": "Greenville",
+          "count": 18
+        },
+        {
+          "city": "Charleston",
+          "count": 16
+        },
+        {
+          "city": "Aiken",
+          "count": 7
+        },
+        {
+          "city": "Anderson",
+          "count": 7
+        }
+      ]
+    },
+    {
+      "state": "OR",
+      "name": "Oregon",
+      "count": 189,
+      "prekPupils": 6963,
+      "topCities": [
+        {
+          "city": "Portland",
+          "count": 42
+        },
+        {
+          "city": "Salem",
+          "count": 12
+        },
+        {
+          "city": "Eugene",
+          "count": 10
+        },
+        {
+          "city": "Beaverton",
+          "count": 9
+        },
+        {
+          "city": "Bend",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "AL",
+      "name": "Alabama",
+      "count": 188,
+      "prekPupils": 9666,
+      "topCities": [
+        {
+          "city": "Birmingham",
+          "count": 24
+        },
+        {
+          "city": "Mobile",
+          "count": 18
+        },
+        {
+          "city": "Huntsville",
+          "count": 15
+        },
+        {
+          "city": "Montgomery",
+          "count": 10
+        },
+        {
+          "city": "Dothan",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "state": "CO",
+      "name": "Colorado",
+      "count": 165,
+      "prekPupils": 9074,
+      "topCities": [
+        {
+          "city": "Denver",
+          "count": 29
+        },
+        {
+          "city": "Colorado Springs",
+          "count": 11
+        },
+        {
+          "city": "Boulder",
+          "count": 10
+        },
+        {
+          "city": "Littleton",
+          "count": 7
+        },
+        {
+          "city": "Fort Collins",
+          "count": 6
+        }
+      ]
+    },
+    {
+      "state": "KY",
+      "name": "Kentucky",
+      "count": 165,
+      "prekPupils": 8541,
+      "topCities": [
+        {
+          "city": "Louisville",
+          "count": 51
+        },
+        {
+          "city": "Lexington",
+          "count": 19
+        },
+        {
+          "city": "Bardstown",
+          "count": 4
+        },
+        {
+          "city": "Bowling Green",
+          "count": 4
+        },
+        {
+          "city": "Florence",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "state": "AZ",
+      "name": "Arizona",
+      "count": 158,
+      "prekPupils": 8053,
+      "topCities": [
+        {
+          "city": "Phoenix",
+          "count": 35
+        },
+        {
+          "city": "Tucson",
+          "count": 27
+        },
+        {
+          "city": "Mesa",
+          "count": 10
+        },
+        {
+          "city": "Chandler",
+          "count": 9
+        },
+        {
+          "city": "Gilbert",
+          "count": 9
+        }
+      ]
+    },
+    {
+      "state": "IA",
+      "name": "Iowa",
+      "count": 124,
+      "prekPupils": 5361,
+      "topCities": [
+        {
+          "city": "Des Moines",
+          "count": 8
+        },
+        {
+          "city": "Cedar Rapids",
+          "count": 7
+        },
+        {
+          "city": "Sioux City",
+          "count": 7
+        },
+        {
+          "city": "Davenport",
+          "count": 5
+        },
+        {
+          "city": "Fort Dodge",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "state": "MS",
+      "name": "Mississippi",
+      "count": 119,
+      "prekPupils": 5352,
+      "topCities": [
+        {
+          "city": "Jackson",
+          "count": 10
+        },
+        {
+          "city": "Tupelo",
+          "count": 6
+        },
+        {
+          "city": "Meridian",
+          "count": 5
+        },
+        {
+          "city": "Vicksburg",
+          "count": 5
+        },
+        {
+          "city": "Greenville",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "state": "NE",
+      "name": "Nebraska",
+      "count": 108,
+      "prekPupils": 3390,
+      "topCities": [
+        {
+          "city": "Omaha",
+          "count": 22
+        },
+        {
+          "city": "Lincoln",
+          "count": 13
+        },
+        {
+          "city": "Columbus",
+          "count": 5
+        },
+        {
+          "city": "Alliance",
+          "count": 3
+        },
+        {
+          "city": "Fremont",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "OK",
+      "name": "Oklahoma",
+      "count": 108,
+      "prekPupils": 4660,
+      "topCities": [
+        {
+          "city": "Oklahoma City",
+          "count": 21
+        },
+        {
+          "city": "Tulsa",
+          "count": 21
+        },
+        {
+          "city": "Edmond",
+          "count": 9
+        },
+        {
+          "city": "Norman",
+          "count": 7
+        },
+        {
+          "city": "Yukon",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "state": "CT",
+      "name": "Connecticut",
+      "count": 106,
+      "prekPupils": 4187,
+      "topCities": [
+        {
+          "city": "Stamford",
+          "count": 6
+        },
+        {
+          "city": "Danbury",
+          "count": 5
+        },
+        {
+          "city": "Fairfield",
+          "count": 5
+        },
+        {
+          "city": "Greenwich",
+          "count": 5
+        },
+        {
+          "city": "West Hartford",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "state": "KS",
+      "name": "Kansas",
+      "count": 101,
+      "prekPupils": 3318,
+      "topCities": [
+        {
+          "city": "Wichita",
+          "count": 22
+        },
+        {
+          "city": "Overland Park",
+          "count": 7
+        },
+        {
+          "city": "Lawrence",
+          "count": 5
+        },
+        {
+          "city": "Topeka",
+          "count": 5
+        },
+        {
+          "city": "Colby",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "ID",
+      "name": "Idaho",
+      "count": 81,
+      "prekPupils": 3641,
+      "topCities": [
+        {
+          "city": "Boise",
+          "count": 17
+        },
+        {
+          "city": "Nampa",
+          "count": 7
+        },
+        {
+          "city": "Idaho Falls",
+          "count": 6
+        },
+        {
+          "city": "Coeur D Alene",
+          "count": 5
+        },
+        {
+          "city": "Meridian",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "state": "AR",
+      "name": "Arkansas",
+      "count": 79,
+      "prekPupils": 4192,
+      "topCities": [
+        {
+          "city": "Little Rock",
+          "count": 16
+        },
+        {
+          "city": "Fayetteville",
+          "count": 8
+        },
+        {
+          "city": "Fort Smith",
+          "count": 5
+        },
+        {
+          "city": "North Little Rock",
+          "count": 5
+        },
+        {
+          "city": "Bentonville",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "NM",
+      "name": "New Mexico",
+      "count": 73,
+      "prekPupils": 1986,
+      "topCities": [
+        {
+          "city": "Albuquerque",
+          "count": 29
+        },
+        {
+          "city": "Santa Fe",
+          "count": 8
+        },
+        {
+          "city": "Farmington",
+          "count": 4
+        },
+        {
+          "city": "Las Cruces",
+          "count": 4
+        },
+        {
+          "city": "Alamogordo",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "NH",
+      "name": "New Hampshire",
+      "count": 69,
+      "prekPupils": 2698,
+      "topCities": [
+        {
+          "city": "Manchester",
+          "count": 10
+        },
+        {
+          "city": "Bedford",
+          "count": 4
+        },
+        {
+          "city": "Salem",
+          "count": 4
+        },
+        {
+          "city": "Keene",
+          "count": 3
+        },
+        {
+          "city": "Nashua",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "UT",
+      "name": "Utah",
+      "count": 65,
+      "prekPupils": 3461,
+      "topCities": [
+        {
+          "city": "Salt Lake City",
+          "count": 20
+        },
+        {
+          "city": "Sandy",
+          "count": 5
+        },
+        {
+          "city": "Ogden",
+          "count": 4
+        },
+        {
+          "city": "Bountiful",
+          "count": 3
+        },
+        {
+          "city": "Park City",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "WV",
+      "name": "West Virginia",
+      "count": 58,
+      "prekPupils": 1582,
+      "topCities": [
+        {
+          "city": "Martinsburg",
+          "count": 5
+        },
+        {
+          "city": "Morgantown",
+          "count": 5
+        },
+        {
+          "city": "Wheeling",
+          "count": 5
+        },
+        {
+          "city": "Huntington",
+          "count": 4
+        },
+        {
+          "city": "Clarksburg",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "RI",
+      "name": "Rhode Island",
+      "count": 57,
+      "prekPupils": 1933,
+      "topCities": [
+        {
+          "city": "Providence",
+          "count": 13
+        },
+        {
+          "city": "East Greenwich",
+          "count": 7
+        },
+        {
+          "city": "Warwick",
+          "count": 5
+        },
+        {
+          "city": "East Providence",
+          "count": 4
+        },
+        {
+          "city": "Barrington",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "HI",
+      "name": "Hawaii",
+      "count": 55,
+      "prekPupils": 2303,
+      "topCities": [
+        {
+          "city": "Honolulu",
+          "count": 20
+        },
+        {
+          "city": "Waipahu",
+          "count": 4
+        },
+        {
+          "city": "Keaau",
+          "count": 3
+        },
+        {
+          "city": "Aiea",
+          "count": 2
+        },
+        {
+          "city": "Ewa Beach",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "MT",
+      "name": "Montana",
+      "count": 55,
+      "prekPupils": 1649,
+      "topCities": [
+        {
+          "city": "Billings",
+          "count": 8
+        },
+        {
+          "city": "Missoula",
+          "count": 8
+        },
+        {
+          "city": "Bozeman",
+          "count": 4
+        },
+        {
+          "city": "Kalispell",
+          "count": 4
+        },
+        {
+          "city": "Great Falls",
+          "count": 3
+        }
+      ]
+    },
+    {
+      "state": "NV",
+      "name": "Nevada",
+      "count": 43,
+      "prekPupils": 3685,
+      "topCities": [
+        {
+          "city": "Las Vegas",
+          "count": 20
+        },
+        {
+          "city": "Henderson",
+          "count": 9
+        },
+        {
+          "city": "Reno",
+          "count": 6
+        },
+        {
+          "city": "Sparks",
+          "count": 3
+        },
+        {
+          "city": "Boulder City",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "state": "ME",
+      "name": "Maine",
+      "count": 40,
+      "prekPupils": 1083,
+      "topCities": [
+        {
+          "city": "Portland",
+          "count": 4
+        },
+        {
+          "city": "Bangor",
+          "count": 3
+        },
+        {
+          "city": "Lewiston",
+          "count": 3
+        },
+        {
+          "city": "Augusta",
+          "count": 2
+        },
+        {
+          "city": "Brunswick",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "SD",
+      "name": "South Dakota",
+      "count": 39,
+      "prekPupils": 1900,
+      "topCities": [
+        {
+          "city": "Sioux Falls",
+          "count": 9
+        },
+        {
+          "city": "Aberdeen",
+          "count": 5
+        },
+        {
+          "city": "Rapid City",
+          "count": 5
+        },
+        {
+          "city": "Huron",
+          "count": 2
+        },
+        {
+          "city": "Mitchell",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "DE",
+      "name": "Delaware",
+      "count": 38,
+      "prekPupils": 1866,
+      "topCities": [
+        {
+          "city": "Wilmington",
+          "count": 15
+        },
+        {
+          "city": "Dover",
+          "count": 5
+        },
+        {
+          "city": "Newark",
+          "count": 4
+        },
+        {
+          "city": "Seaford",
+          "count": 3
+        },
+        {
+          "city": "Bear",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "VT",
+      "name": "Vermont",
+      "count": 33,
+      "prekPupils": 832,
+      "topCities": [
+        {
+          "city": "Brattleboro",
+          "count": 3
+        },
+        {
+          "city": "Barre",
+          "count": 2
+        },
+        {
+          "city": "Bennington",
+          "count": 2
+        },
+        {
+          "city": "Burlington",
+          "count": 2
+        },
+        {
+          "city": "East Burke",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "DC",
+      "name": "District of Columbia",
+      "count": 26,
+      "prekPupils": 954,
+      "topCities": [
+        {
+          "city": "Washington",
+          "count": 25
+        },
+        {
+          "city": "Washingon",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "state": "ND",
+      "name": "North Dakota",
+      "count": 26,
+      "prekPupils": 1185,
+      "topCities": [
+        {
+          "city": "Bismarck",
+          "count": 5
+        },
+        {
+          "city": "Fargo",
+          "count": 4
+        },
+        {
+          "city": "Jamestown",
+          "count": 3
+        },
+        {
+          "city": "Devils Lake",
+          "count": 2
+        },
+        {
+          "city": "Dickinson",
+          "count": 2
+        }
+      ]
+    },
+    {
+      "state": "WY",
+      "name": "Wyoming",
+      "count": 17,
+      "prekPupils": 598,
+      "topCities": [
+        {
+          "city": "Casper",
+          "count": 3
+        },
+        {
+          "city": "Cheyenne",
+          "count": 3
+        },
+        {
+          "city": "Riverton",
+          "count": 3
+        },
+        {
+          "city": "Gillette",
+          "count": 2
+        },
+        {
+          "city": "Buffalo",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "state": "AK",
+      "name": "Alaska",
+      "count": 15,
+      "prekPupils": 475,
+      "topCities": [
+        {
+          "city": "Fairbanks",
+          "count": 5
+        },
+        {
+          "city": "Anchorage",
+          "count": 4
+        },
+        {
+          "city": "Eagle River",
+          "count": 2
+        },
+        {
+          "city": "Chugiak",
+          "count": 1
+        },
+        {
+          "city": "Douglas",
+          "count": 1
+        }
+      ]
+    }
+  ],
+  "cities": [
+    {
+      "city": "Chicago",
+      "state": "IL",
+      "count": 152,
+      "slug": "chicago-il"
+    },
+    {
+      "city": "Houston",
+      "state": "TX",
+      "count": 121,
+      "slug": "houston-tx"
+    },
+    {
+      "city": "Brooklyn",
+      "state": "NY",
+      "count": 113,
+      "slug": "brooklyn-ny"
+    },
+    {
+      "city": "Miami",
+      "state": "FL",
+      "count": 96,
+      "slug": "miami-fl"
+    },
+    {
+      "city": "Philadelphia",
+      "state": "PA",
+      "count": 68,
+      "slug": "philadelphia-pa"
+    },
+    {
+      "city": "Dallas",
+      "state": "TX",
+      "count": 65,
+      "slug": "dallas-tx"
+    },
+    {
+      "city": "Los Angeles",
+      "state": "CA",
+      "count": 62,
+      "slug": "los-angeles-ca"
+    },
+    {
+      "city": "San Antonio",
+      "state": "TX",
+      "count": 59,
+      "slug": "san-antonio-tx"
+    },
+    {
+      "city": "Jacksonville",
+      "state": "FL",
+      "count": 58,
+      "slug": "jacksonville-fl"
+    },
+    {
+      "city": "Indianapolis",
+      "state": "IN",
+      "count": 57,
+      "slug": "indianapolis-in"
+    },
+    {
+      "city": "Austin",
+      "state": "TX",
+      "count": 54,
+      "slug": "austin-tx"
+    },
+    {
+      "city": "Baltimore",
+      "state": "MD",
+      "count": 53,
+      "slug": "baltimore-md"
+    },
+    {
+      "city": "Saint Louis",
+      "state": "MO",
+      "count": 53,
+      "slug": "saint-louis-mo"
+    },
+    {
+      "city": "Louisville",
+      "state": "KY",
+      "count": 51,
+      "slug": "louisville-ky"
+    },
+    {
+      "city": "Milwaukee",
+      "state": "WI",
+      "count": 51,
+      "slug": "milwaukee-wi"
+    },
+    {
+      "city": "Orlando",
+      "state": "FL",
+      "count": 48,
+      "slug": "orlando-fl"
+    },
+    {
+      "city": "Hialeah",
+      "state": "FL",
+      "count": 47,
+      "slug": "hialeah-fl"
+    },
+    {
+      "city": "New York",
+      "state": "NY",
+      "count": 47,
+      "slug": "new-york-ny"
+    },
+    {
+      "city": "Cincinnati",
+      "state": "OH",
+      "count": 45,
+      "slug": "cincinnati-oh"
+    },
+    {
+      "city": "Tampa",
+      "state": "FL",
+      "count": 44,
+      "slug": "tampa-fl"
+    },
+    {
+      "city": "Portland",
+      "state": "OR",
+      "count": 42,
+      "slug": "portland-or"
+    },
+    {
+      "city": "Pittsburgh",
+      "state": "PA",
+      "count": 40,
+      "slug": "pittsburgh-pa"
+    },
+    {
+      "city": "Atlanta",
+      "state": "GA",
+      "count": 39,
+      "slug": "atlanta-ga"
+    },
+    {
+      "city": "Phoenix",
+      "state": "AZ",
+      "count": 35,
+      "slug": "phoenix-az"
+    },
+    {
+      "city": "Seattle",
+      "state": "WA",
+      "count": 35,
+      "slug": "seattle-wa"
+    },
+    {
+      "city": "San Diego",
+      "state": "CA",
+      "count": 32,
+      "slug": "san-diego-ca"
+    },
+    {
+      "city": "Columbus",
+      "state": "OH",
+      "count": 31,
+      "slug": "columbus-oh"
+    },
+    {
+      "city": "Knoxville",
+      "state": "TN",
+      "count": 30,
+      "slug": "knoxville-tn"
+    },
+    {
+      "city": "Denver",
+      "state": "CO",
+      "count": 29,
+      "slug": "denver-co"
+    },
+    {
+      "city": "Albuquerque",
+      "state": "NM",
+      "count": 29,
+      "slug": "albuquerque-nm"
+    },
+    {
+      "city": "Virginia Beach",
+      "state": "VA",
+      "count": 29,
+      "slug": "virginia-beach-va"
+    },
+    {
+      "city": "San Jose",
+      "state": "CA",
+      "count": 28,
+      "slug": "san-jose-ca"
+    },
+    {
+      "city": "Baton Rouge",
+      "state": "LA",
+      "count": 28,
+      "slug": "baton-rouge-la"
+    },
+    {
+      "city": "Nashville",
+      "state": "TN",
+      "count": 28,
+      "slug": "nashville-tn"
+    },
+    {
+      "city": "Tucson",
+      "state": "AZ",
+      "count": 27,
+      "slug": "tucson-az"
+    },
+    {
+      "city": "Kansas City",
+      "state": "MO",
+      "count": 27,
+      "slug": "kansas-city-mo"
+    },
+    {
+      "city": "Richmond",
+      "state": "VA",
+      "count": 27,
+      "slug": "richmond-va"
+    },
+    {
+      "city": "Fort Worth",
+      "state": "TX",
+      "count": 26,
+      "slug": "fort-worth-tx"
+    },
+    {
+      "city": "Washington",
+      "state": "DC",
+      "count": 25,
+      "slug": "washington-dc"
+    },
+    {
+      "city": "New Orleans",
+      "state": "LA",
+      "count": 25,
+      "slug": "new-orleans-la"
+    },
+    {
+      "city": "Birmingham",
+      "state": "AL",
+      "count": 24,
+      "slug": "birmingham-al"
+    },
+    {
+      "city": "Lakewood",
+      "state": "NJ",
+      "count": 24,
+      "slug": "lakewood-nj"
+    },
+    {
+      "city": "San Francisco",
+      "state": "CA",
+      "count": 23,
+      "slug": "san-francisco-ca"
+    },
+    {
+      "city": "Fort Wayne",
+      "state": "IN",
+      "count": 23,
+      "slug": "fort-wayne-in"
+    },
+    {
+      "city": "Bronx",
+      "state": "NY",
+      "count": 23,
+      "slug": "bronx-ny"
+    },
+    {
+      "city": "Memphis",
+      "state": "TN",
+      "count": 23,
+      "slug": "memphis-tn"
+    },
+    {
+      "city": "Plano",
+      "state": "TX",
+      "count": 23,
+      "slug": "plano-tx"
+    },
+    {
+      "city": "Kissimmee",
+      "state": "FL",
+      "count": 22,
+      "slug": "kissimmee-fl"
+    },
+    {
+      "city": "Wichita",
+      "state": "KS",
+      "count": 22,
+      "slug": "wichita-ks"
+    },
+    {
+      "city": "Omaha",
+      "state": "NE",
+      "count": 22,
+      "slug": "omaha-ne"
+    },
+    {
+      "city": "El Paso",
+      "state": "TX",
+      "count": 22,
+      "slug": "el-paso-tx"
+    },
+    {
+      "city": "Oklahoma City",
+      "state": "OK",
+      "count": 21,
+      "slug": "oklahoma-city-ok"
+    },
+    {
+      "city": "Tulsa",
+      "state": "OK",
+      "count": 21,
+      "slug": "tulsa-ok"
+    },
+    {
+      "city": "Bellevue",
+      "state": "WA",
+      "count": 21,
+      "slug": "bellevue-wa"
+    },
+    {
+      "city": "Irvine",
+      "state": "CA",
+      "count": 20,
+      "slug": "irvine-ca"
+    },
+    {
+      "city": "Honolulu",
+      "state": "HI",
+      "count": 20,
+      "slug": "honolulu-hi"
+    },
+    {
+      "city": "Charlotte",
+      "state": "NC",
+      "count": 20,
+      "slug": "charlotte-nc"
+    },
+    {
+      "city": "Las Vegas",
+      "state": "NV",
+      "count": 20,
+      "slug": "las-vegas-nv"
+    },
+    {
+      "city": "Salt Lake City",
+      "state": "UT",
+      "count": 20,
+      "slug": "salt-lake-city-ut"
+    },
+    {
+      "city": "Fort Lauderdale",
+      "state": "FL",
+      "count": 19,
+      "slug": "fort-lauderdale-fl"
+    },
+    {
+      "city": "Lexington",
+      "state": "KY",
+      "count": 19,
+      "slug": "lexington-ky"
+    },
+    {
+      "city": "Rockville",
+      "state": "MD",
+      "count": 19,
+      "slug": "rockville-md"
+    },
+    {
+      "city": "Saint Paul",
+      "state": "MN",
+      "count": 19,
+      "slug": "saint-paul-mn"
+    },
+    {
+      "city": "Rochester",
+      "state": "NY",
+      "count": 19,
+      "slug": "rochester-ny"
+    },
+    {
+      "city": "Columbia",
+      "state": "SC",
+      "count": 19,
+      "slug": "columbia-sc"
+    },
+    {
+      "city": "Mobile",
+      "state": "AL",
+      "count": 18,
+      "slug": "mobile-al"
+    },
+    {
+      "city": "Pensacola",
+      "state": "FL",
+      "count": 18,
+      "slug": "pensacola-fl"
+    },
+    {
+      "city": "Bethesda",
+      "state": "MD",
+      "count": 18,
+      "slug": "bethesda-md"
+    },
+    {
+      "city": "Grand Rapids",
+      "state": "MI",
+      "count": 18,
+      "slug": "grand-rapids-mi"
+    },
+    {
+      "city": "Raleigh",
+      "state": "NC",
+      "count": 18,
+      "slug": "raleigh-nc"
+    },
+    {
+      "city": "Greenville",
+      "state": "SC",
+      "count": 18,
+      "slug": "greenville-sc"
+    },
+    {
+      "city": "Boise",
+      "state": "ID",
+      "count": 17,
+      "slug": "boise-id"
+    },
+    {
+      "city": "Metairie",
+      "state": "LA",
+      "count": 17,
+      "slug": "metairie-la"
+    },
+    {
+      "city": "Durham",
+      "state": "NC",
+      "count": 17,
+      "slug": "durham-nc"
+    },
+    {
+      "city": "Irving",
+      "state": "TX",
+      "count": 17,
+      "slug": "irving-tx"
+    },
+    {
+      "city": "Chesapeake",
+      "state": "VA",
+      "count": 17,
+      "slug": "chesapeake-va"
+    },
+    {
+      "city": "Little Rock",
+      "state": "AR",
+      "count": 16,
+      "slug": "little-rock-ar"
+    },
+    {
+      "city": "Anaheim",
+      "state": "CA",
+      "count": 16,
+      "slug": "anaheim-ca"
+    },
+    {
+      "city": "Long Beach",
+      "state": "CA",
+      "count": 16,
+      "slug": "long-beach-ca"
+    },
+    {
+      "city": "Sacramento",
+      "state": "CA",
+      "count": 16,
+      "slug": "sacramento-ca"
+    },
+    {
+      "city": "South Bend",
+      "state": "IN",
+      "count": 16,
+      "slug": "south-bend-in"
+    },
+    {
+      "city": "Minneapolis",
+      "state": "MN",
+      "count": 16,
+      "slug": "minneapolis-mn"
+    },
+    {
+      "city": "Jersey City",
+      "state": "NJ",
+      "count": 16,
+      "slug": "jersey-city-nj"
+    },
+    {
+      "city": "Harrisburg",
+      "state": "PA",
+      "count": 16,
+      "slug": "harrisburg-pa"
+    },
+    {
+      "city": "Charleston",
+      "state": "SC",
+      "count": 16,
+      "slug": "charleston-sc"
+    },
+    {
+      "city": "Sugar Land",
+      "state": "TX",
+      "count": 16,
+      "slug": "sugar-land-tx"
+    },
+    {
+      "city": "Alexandria",
+      "state": "VA",
+      "count": 16,
+      "slug": "alexandria-va"
+    },
+    {
+      "city": "Norfolk",
+      "state": "VA",
+      "count": 16,
+      "slug": "norfolk-va"
+    },
+    {
+      "city": "Spokane",
+      "state": "WA",
+      "count": 16,
+      "slug": "spokane-wa"
+    },
+    {
+      "city": "Green Bay",
+      "state": "WI",
+      "count": 16,
+      "slug": "green-bay-wi"
+    },
+    {
+      "city": "Madison",
+      "state": "WI",
+      "count": 16,
+      "slug": "madison-wi"
+    },
+    {
+      "city": "Huntsville",
+      "state": "AL",
+      "count": 15,
+      "slug": "huntsville-al"
+    },
+    {
+      "city": "Wilmington",
+      "state": "DE",
+      "count": 15,
+      "slug": "wilmington-de"
+    },
+    {
+      "city": "Tallahassee",
+      "state": "FL",
+      "count": 15,
+      "slug": "tallahassee-fl"
+    },
+    {
+      "city": "West Palm Beach",
+      "state": "FL",
+      "count": 15,
+      "slug": "west-palm-beach-fl"
+    },
+    {
+      "city": "Silver Spring",
+      "state": "MD",
+      "count": 15,
+      "slug": "silver-spring-md"
+    },
+    {
+      "city": "Springfield",
+      "state": "MO",
+      "count": 15,
+      "slug": "springfield-mo"
+    },
+    {
+      "city": "Katy",
+      "state": "TX",
+      "count": 15,
+      "slug": "katy-tx"
+    },
+    {
+      "city": "Spring",
+      "state": "TX",
+      "count": 15,
+      "slug": "spring-tx"
+    },
+    {
+      "city": "Boca Raton",
+      "state": "FL",
+      "count": 14,
+      "slug": "boca-raton-fl"
+    },
+    {
+      "city": "St Petersburg",
+      "state": "FL",
+      "count": 14,
+      "slug": "st-petersburg-fl"
+    },
+    {
+      "city": "Fayetteville",
+      "state": "NC",
+      "count": 14,
+      "slug": "fayetteville-nc"
+    },
+    {
+      "city": "Chattanooga",
+      "state": "TN",
+      "count": 14,
+      "slug": "chattanooga-tn"
+    },
+    {
+      "city": "Chantilly",
+      "state": "VA",
+      "count": 14,
+      "slug": "chantilly-va"
+    },
+    {
+      "city": "Hollywood",
+      "state": "FL",
+      "count": 13,
+      "slug": "hollywood-fl"
+    },
+    {
+      "city": "Sarasota",
+      "state": "FL",
+      "count": 13,
+      "slug": "sarasota-fl"
+    },
+    {
+      "city": "Naperville",
+      "state": "IL",
+      "count": 13,
+      "slug": "naperville-il"
+    },
+    {
+      "city": "Peoria",
+      "state": "IL",
+      "count": 13,
+      "slug": "peoria-il"
+    },
+    {
+      "city": "Lincoln",
+      "state": "NE",
+      "count": 13,
+      "slug": "lincoln-ne"
+    },
+    {
+      "city": "Westfield",
+      "state": "NJ",
+      "count": 13,
+      "slug": "westfield-nj"
+    },
+    {
+      "city": "Erie",
+      "state": "PA",
+      "count": 13,
+      "slug": "erie-pa"
+    },
+    {
+      "city": "Providence",
+      "state": "RI",
+      "count": 13,
+      "slug": "providence-ri"
+    },
+    {
+      "city": "Corpus Christi",
+      "state": "TX",
+      "count": 13,
+      "slug": "corpus-christi-tx"
+    },
+    {
+      "city": "Racine",
+      "state": "WI",
+      "count": 13,
+      "slug": "racine-wi"
+    },
+    {
+      "city": "Oakland",
+      "state": "CA",
+      "count": 12,
+      "slug": "oakland-ca"
+    },
+    {
+      "city": "Pasadena",
+      "state": "CA",
+      "count": 12,
+      "slug": "pasadena-ca"
+    },
+    {
+      "city": "Naples",
+      "state": "FL",
+      "count": 12,
+      "slug": "naples-fl"
+    },
+    {
+      "city": "Rockford",
+      "state": "IL",
+      "count": 12,
+      "slug": "rockford-il"
+    },
+    {
+      "city": "Ann Arbor",
+      "state": "MI",
+      "count": 12,
+      "slug": "ann-arbor-mi"
+    },
+    {
+      "city": "Cleveland",
+      "state": "OH",
+      "count": 12,
+      "slug": "cleveland-oh"
+    },
+    {
+      "city": "Salem",
+      "state": "OR",
+      "count": 12,
+      "slug": "salem-or"
+    },
+    {
+      "city": "Lancaster",
+      "state": "PA",
+      "count": 12,
+      "slug": "lancaster-pa"
+    },
+    {
+      "city": "Arlington",
+      "state": "TX",
+      "count": 12,
+      "slug": "arlington-tx"
+    },
+    {
+      "city": "Frisco",
+      "state": "TX",
+      "count": 12,
+      "slug": "frisco-tx"
+    },
+    {
+      "city": "The Woodlands",
+      "state": "TX",
+      "count": 12,
+      "slug": "the-woodlands-tx"
+    },
+    {
+      "city": "Fremont",
+      "state": "CA",
+      "count": 11,
+      "slug": "fremont-ca"
+    },
+    {
+      "city": "Orange",
+      "state": "CA",
+      "count": 11,
+      "slug": "orange-ca"
+    },
+    {
+      "city": "Santa Ana",
+      "state": "CA",
+      "count": 11,
+      "slug": "santa-ana-ca"
+    },
+    {
+      "city": "Colorado Springs",
+      "state": "CO",
+      "count": 11,
+      "slug": "colorado-springs-co"
+    },
+    {
+      "city": "Fort Myers",
+      "state": "FL",
+      "count": 11,
+      "slug": "fort-myers-fl"
+    },
+    {
+      "city": "Gainesville",
+      "state": "FL",
+      "count": 11,
+      "slug": "gainesville-fl"
+    },
+    {
+      "city": "Ocala",
+      "state": "FL",
+      "count": 11,
+      "slug": "ocala-fl"
+    },
+    {
+      "city": "Decatur",
+      "state": "GA",
+      "count": 11,
+      "slug": "decatur-ga"
+    },
+    {
+      "city": "Savannah",
+      "state": "GA",
+      "count": 11,
+      "slug": "savannah-ga"
+    },
+    {
+      "city": "Aurora",
+      "state": "IL",
+      "count": 11,
+      "slug": "aurora-il"
+    },
+    {
+      "city": "Springfield",
+      "state": "IL",
+      "count": 11,
+      "slug": "springfield-il"
+    },
+    {
+      "city": "Potomac",
+      "state": "MD",
+      "count": 11,
+      "slug": "potomac-md"
+    },
+    {
+      "city": "Detroit",
+      "state": "MI",
+      "count": 11,
+      "slug": "detroit-mi"
+    },
+    {
+      "city": "Staten Island",
+      "state": "NY",
+      "count": 11,
+      "slug": "staten-island-ny"
+    },
+    {
+      "city": "Clarksville",
+      "state": "TN",
+      "count": 11,
+      "slug": "clarksville-tn"
+    },
+    {
+      "city": "Conroe",
+      "state": "TX",
+      "count": 11,
+      "slug": "conroe-tx"
+    },
+    {
+      "city": "Fairfax",
+      "state": "VA",
+      "count": 11,
+      "slug": "fairfax-va"
+    },
+    {
+      "city": "Tacoma",
+      "state": "WA",
+      "count": 11,
+      "slug": "tacoma-wa"
+    },
+    {
+      "city": "Montgomery",
+      "state": "AL",
+      "count": 10,
+      "slug": "montgomery-al"
+    },
+    {
+      "city": "Mesa",
+      "state": "AZ",
+      "count": 10,
+      "slug": "mesa-az"
+    },
+    {
+      "city": "Chula Vista",
+      "state": "CA",
+      "count": 10,
+      "slug": "chula-vista-ca"
+    },
+    {
+      "city": "Boulder",
+      "state": "CO",
+      "count": 10,
+      "slug": "boulder-co"
+    },
+    {
+      "city": "Bradenton",
+      "state": "FL",
+      "count": 10,
+      "slug": "bradenton-fl"
+    },
+    {
+      "city": "Marietta",
+      "state": "GA",
+      "count": 10,
+      "slug": "marietta-ga"
+    },
+    {
+      "city": "Gaithersburg",
+      "state": "MD",
+      "count": 10,
+      "slug": "gaithersburg-md"
+    },
+    {
+      "city": "Saginaw",
+      "state": "MI",
+      "count": 10,
+      "slug": "saginaw-mi"
+    },
+    {
+      "city": "Columbia",
+      "state": "MO",
+      "count": 10,
+      "slug": "columbia-mo"
+    },
+    {
+      "city": "Jackson",
+      "state": "MS",
+      "count": 10,
+      "slug": "jackson-ms"
+    },
+    {
+      "city": "Asheville",
+      "state": "NC",
+      "count": 10,
+      "slug": "asheville-nc"
+    },
+    {
+      "city": "Greensboro",
+      "state": "NC",
+      "count": 10,
+      "slug": "greensboro-nc"
+    },
+    {
+      "city": "Wilmington",
+      "state": "NC",
+      "count": 10,
+      "slug": "wilmington-nc"
+    },
+    {
+      "city": "Manchester",
+      "state": "NH",
+      "count": 10,
+      "slug": "manchester-nh"
+    },
+    {
+      "city": "Princeton",
+      "state": "NJ",
+      "count": 10,
+      "slug": "princeton-nj"
+    },
+    {
+      "city": "Albany",
+      "state": "NY",
+      "count": 10,
+      "slug": "albany-ny"
+    },
+    {
+      "city": "Monsey",
+      "state": "NY",
+      "count": 10,
+      "slug": "monsey-ny"
+    },
+    {
+      "city": "Syracuse",
+      "state": "NY",
+      "count": 10,
+      "slug": "syracuse-ny"
+    },
+    {
+      "city": "Dayton",
+      "state": "OH",
+      "count": 10,
+      "slug": "dayton-oh"
+    },
+    {
+      "city": "Eugene",
+      "state": "OR",
+      "count": 10,
+      "slug": "eugene-or"
+    },
+    {
+      "city": "Franklin",
+      "state": "TN",
+      "count": 10,
+      "slug": "franklin-tn"
+    },
+    {
+      "city": "Midland",
+      "state": "TX",
+      "count": 10,
+      "slug": "midland-tx"
+    },
+    {
+      "city": "Charlottesville",
+      "state": "VA",
+      "count": 10,
+      "slug": "charlottesville-va"
+    },
+    {
+      "city": "Springfield",
+      "state": "VA",
+      "count": 10,
+      "slug": "springfield-va"
+    },
+    {
+      "city": "Chandler",
+      "state": "AZ",
+      "count": 9,
+      "slug": "chandler-az"
+    },
+    {
+      "city": "Gilbert",
+      "state": "AZ",
+      "count": 9,
+      "slug": "gilbert-az"
+    },
+    {
+      "city": "Scottsdale",
+      "state": "AZ",
+      "count": 9,
+      "slug": "scottsdale-az"
+    },
+    {
+      "city": "Bakersfield",
+      "state": "CA",
+      "count": 9,
+      "slug": "bakersfield-ca"
+    },
+    {
+      "city": "Concord",
+      "state": "CA",
+      "count": 9,
+      "slug": "concord-ca"
+    },
+    {
+      "city": "Clearwater",
+      "state": "FL",
+      "count": 9,
+      "slug": "clearwater-fl"
+    },
+    {
+      "city": "Plantation",
+      "state": "FL",
+      "count": 9,
+      "slug": "plantation-fl"
+    },
+    {
+      "city": "Spring Hill",
+      "state": "FL",
+      "count": 9,
+      "slug": "spring-hill-fl"
+    },
+    {
+      "city": "Alpharetta",
+      "state": "GA",
+      "count": 9,
+      "slug": "alpharetta-ga"
+    },
+    {
+      "city": "Evansville",
+      "state": "IN",
+      "count": 9,
+      "slug": "evansville-in"
+    },
+    {
+      "city": "Annapolis",
+      "state": "MD",
+      "count": 9,
+      "slug": "annapolis-md"
+    },
+    {
+      "city": "Ellicott City",
+      "state": "MD",
+      "count": 9,
+      "slug": "ellicott-city-md"
+    },
+    {
+      "city": "Bay City",
+      "state": "MI",
+      "count": 9,
+      "slug": "bay-city-mi"
+    },
+    {
+      "city": "Kalamazoo",
+      "state": "MI",
+      "count": 9,
+      "slug": "kalamazoo-mi"
+    },
+    {
+      "city": "Winston Salem",
+      "state": "NC",
+      "count": 9,
+      "slug": "winston-salem-nc"
+    },
+    {
+      "city": "Edison",
+      "state": "NJ",
+      "count": 9,
+      "slug": "edison-nj"
+    },
+    {
+      "city": "Henderson",
+      "state": "NV",
+      "count": 9,
+      "slug": "henderson-nv"
+    },
+    {
+      "city": "Yonkers",
+      "state": "NY",
+      "count": 9,
+      "slug": "yonkers-ny"
+    },
+    {
+      "city": "Canton",
+      "state": "OH",
+      "count": 9,
+      "slug": "canton-oh"
+    },
+    {
+      "city": "Toledo",
+      "state": "OH",
+      "count": 9,
+      "slug": "toledo-oh"
+    },
+    {
+      "city": "Edmond",
+      "state": "OK",
+      "count": 9,
+      "slug": "edmond-ok"
+    },
+    {
+      "city": "Beaverton",
+      "state": "OR",
+      "count": 9,
+      "slug": "beaverton-or"
+    },
+    {
+      "city": "Bend",
+      "state": "OR",
+      "count": 9,
+      "slug": "bend-or"
+    },
+    {
+      "city": "Sioux Falls",
+      "state": "SD",
+      "count": 9,
+      "slug": "sioux-falls-sd"
+    },
+    {
+      "city": "Lubbock",
+      "state": "TX",
+      "count": 9,
+      "slug": "lubbock-tx"
+    },
+    {
+      "city": "Richardson",
+      "state": "TX",
+      "count": 9,
+      "slug": "richardson-tx"
+    },
+    {
+      "city": "Arlington",
+      "state": "VA",
+      "count": 9,
+      "slug": "arlington-va"
+    },
+    {
+      "city": "Falls Church",
+      "state": "VA",
+      "count": 9,
+      "slug": "falls-church-va"
+    },
+    {
+      "city": "Bothell",
+      "state": "WA",
+      "count": 9,
+      "slug": "bothell-wa"
+    },
+    {
+      "city": "Kirkland",
+      "state": "WA",
+      "count": 9,
+      "slug": "kirkland-wa"
+    },
+    {
+      "city": "Redmond",
+      "state": "WA",
+      "count": 9,
+      "slug": "redmond-wa"
+    },
+    {
+      "city": "Renton",
+      "state": "WA",
+      "count": 9,
+      "slug": "renton-wa"
+    },
+    {
+      "city": "Kenosha",
+      "state": "WI",
+      "count": 9,
+      "slug": "kenosha-wi"
+    },
+    {
+      "city": "Fayetteville",
+      "state": "AR",
+      "count": 8,
+      "slug": "fayetteville-ar"
+    },
+    {
+      "city": "Peoria",
+      "state": "AZ",
+      "count": 8,
+      "slug": "peoria-az"
+    },
+    {
+      "city": "Alhambra",
+      "state": "CA",
+      "count": 8,
+      "slug": "alhambra-ca"
+    },
+    {
+      "city": "Campbell",
+      "state": "CA",
+      "count": 8,
+      "slug": "campbell-ca"
+    },
+    {
+      "city": "Redlands",
+      "state": "CA",
+      "count": 8,
+      "slug": "redlands-ca"
+    },
+    {
+      "city": "Torrance",
+      "state": "CA",
+      "count": 8,
+      "slug": "torrance-ca"
+    },
+    {
+      "city": "Davie",
+      "state": "FL",
+      "count": 8,
+      "slug": "davie-fl"
+    },
+    {
+      "city": "Delray Beach",
+      "state": "FL",
+      "count": 8,
+      "slug": "delray-beach-fl"
+    },
+    {
+      "city": "Homestead",
+      "state": "FL",
+      "count": 8,
+      "slug": "homestead-fl"
+    },
+    {
+      "city": "Longwood",
+      "state": "FL",
+      "count": 8,
+      "slug": "longwood-fl"
+    },
+    {
+      "city": "Pompano Beach",
+      "state": "FL",
+      "count": 8,
+      "slug": "pompano-beach-fl"
+    },
+    {
+      "city": "Fayetteville",
+      "state": "GA",
+      "count": 8,
+      "slug": "fayetteville-ga"
+    },
+    {
+      "city": "Macon",
+      "state": "GA",
+      "count": 8,
+      "slug": "macon-ga"
+    },
+    {
+      "city": "Des Moines",
+      "state": "IA",
+      "count": 8,
+      "slug": "des-moines-ia"
+    },
+    {
+      "city": "Arlington Heights",
+      "state": "IL",
+      "count": 8,
+      "slug": "arlington-heights-il"
+    },
+    {
+      "city": "Belleville",
+      "state": "IL",
+      "count": 8,
+      "slug": "belleville-il"
+    },
+    {
+      "city": "Saint Charles",
+      "state": "MO",
+      "count": 8,
+      "slug": "saint-charles-mo"
+    },
+    {
+      "city": "Billings",
+      "state": "MT",
+      "count": 8,
+      "slug": "billings-mt"
+    },
+    {
+      "city": "Missoula",
+      "state": "MT",
+      "count": 8,
+      "slug": "missoula-mt"
+    },
+    {
+      "city": "Clifton",
+      "state": "NJ",
+      "count": 8,
+      "slug": "clifton-nj"
+    },
+    {
+      "city": "Santa Fe",
+      "state": "NM",
+      "count": 8,
+      "slug": "santa-fe-nm"
+    },
+    {
+      "city": "Flushing",
+      "state": "NY",
+      "count": 8,
+      "slug": "flushing-ny"
+    },
+    {
+      "city": "Bethlehem",
+      "state": "PA",
+      "count": 8,
+      "slug": "bethlehem-pa"
+    },
+    {
+      "city": "Doylestown",
+      "state": "PA",
+      "count": 8,
+      "slug": "doylestown-pa"
+    },
+    {
+      "city": "York",
+      "state": "PA",
+      "count": 8,
+      "slug": "york-pa"
+    },
+    {
+      "city": "Allen",
+      "state": "TX",
+      "count": 8,
+      "slug": "allen-tx"
+    },
+    {
+      "city": "Richmond",
+      "state": "TX",
+      "count": 8,
+      "slug": "richmond-tx"
+    },
+    {
+      "city": "Tyler",
+      "state": "TX",
+      "count": 8,
+      "slug": "tyler-tx"
+    },
+    {
+      "city": "Victoria",
+      "state": "TX",
+      "count": 8,
+      "slug": "victoria-tx"
+    },
+    {
+      "city": "Annandale",
+      "state": "VA",
+      "count": 8,
+      "slug": "annandale-va"
+    },
+    {
+      "city": "Ashburn",
+      "state": "VA",
+      "count": 8,
+      "slug": "ashburn-va"
+    },
+    {
+      "city": "Fredericksburg",
+      "state": "VA",
+      "count": 8,
+      "slug": "fredericksburg-va"
+    },
+    {
+      "city": "Mclean",
+      "state": "VA",
+      "count": 8,
+      "slug": "mclean-va"
+    },
+    {
+      "city": "Midlothian",
+      "state": "VA",
+      "count": 8,
+      "slug": "midlothian-va"
+    },
+    {
+      "city": "Issaquah",
+      "state": "WA",
+      "count": 8,
+      "slug": "issaquah-wa"
+    },
+    {
+      "city": "Appleton",
+      "state": "WI",
+      "count": 8,
+      "slug": "appleton-wi"
+    },
+    {
+      "city": "Watertown",
+      "state": "WI",
+      "count": 8,
+      "slug": "watertown-wi"
+    },
+    {
+      "city": "Glendale",
+      "state": "AZ",
+      "count": 7,
+      "slug": "glendale-az"
+    },
+    {
+      "city": "Carlsbad",
+      "state": "CA",
+      "count": 7,
+      "slug": "carlsbad-ca"
+    },
+    {
+      "city": "Chatsworth",
+      "state": "CA",
+      "count": 7,
+      "slug": "chatsworth-ca"
+    },
+    {
+      "city": "Culver City",
+      "state": "CA",
+      "count": 7,
+      "slug": "culver-city-ca"
+    },
+    {
+      "city": "Milpitas",
+      "state": "CA",
+      "count": 7,
+      "slug": "milpitas-ca"
+    },
+    {
+      "city": "Northridge",
+      "state": "CA",
+      "count": 7,
+      "slug": "northridge-ca"
+    },
+    {
+      "city": "Riverside",
+      "state": "CA",
+      "count": 7,
+      "slug": "riverside-ca"
+    },
+    {
+      "city": "San Mateo",
+      "state": "CA",
+      "count": 7,
+      "slug": "san-mateo-ca"
+    },
+    {
+      "city": "Santa Barbara",
+      "state": "CA",
+      "count": 7,
+      "slug": "santa-barbara-ca"
+    },
+    {
+      "city": "Santa Clara",
+      "state": "CA",
+      "count": 7,
+      "slug": "santa-clara-ca"
+    },
+    {
+      "city": "Vista",
+      "state": "CA",
+      "count": 7,
+      "slug": "vista-ca"
+    },
+    {
+      "city": "Whittier",
+      "state": "CA",
+      "count": 7,
+      "slug": "whittier-ca"
+    },
+    {
+      "city": "Littleton",
+      "state": "CO",
+      "count": 7,
+      "slug": "littleton-co"
+    },
+    {
+      "city": "Apopka",
+      "state": "FL",
+      "count": 7,
+      "slug": "apopka-fl"
+    },
+    {
+      "city": "Brandon",
+      "state": "FL",
+      "count": 7,
+      "slug": "brandon-fl"
+    },
+    {
+      "city": "Coral Gables",
+      "state": "FL",
+      "count": 7,
+      "slug": "coral-gables-fl"
+    },
+    {
+      "city": "Fort Pierce",
+      "state": "FL",
+      "count": 7,
+      "slug": "fort-pierce-fl"
+    },
+    {
+      "city": "Lakeland",
+      "state": "FL",
+      "count": 7,
+      "slug": "lakeland-fl"
+    },
+    {
+      "city": "Sanford",
+      "state": "FL",
+      "count": 7,
+      "slug": "sanford-fl"
+    },
+    {
+      "city": "Winter Haven",
+      "state": "FL",
+      "count": 7,
+      "slug": "winter-haven-fl"
+    },
+    {
+      "city": "Cumming",
+      "state": "GA",
+      "count": 7,
+      "slug": "cumming-ga"
+    },
+    {
+      "city": "Roswell",
+      "state": "GA",
+      "count": 7,
+      "slug": "roswell-ga"
+    },
+    {
+      "city": "Valdosta",
+      "state": "GA",
+      "count": 7,
+      "slug": "valdosta-ga"
+    },
+    {
+      "city": "Cedar Rapids",
+      "state": "IA",
+      "count": 7,
+      "slug": "cedar-rapids-ia"
+    },
+    {
+      "city": "Sioux City",
+      "state": "IA",
+      "count": 7,
+      "slug": "sioux-city-ia"
+    },
+    {
+      "city": "Nampa",
+      "state": "ID",
+      "count": 7,
+      "slug": "nampa-id"
+    },
+    {
+      "city": "Downers Grove",
+      "state": "IL",
+      "count": 7,
+      "slug": "downers-grove-il"
+    },
+    {
+      "city": "Elgin",
+      "state": "IL",
+      "count": 7,
+      "slug": "elgin-il"
+    },
+    {
+      "city": "Oak Park",
+      "state": "IL",
+      "count": 7,
+      "slug": "oak-park-il"
+    },
+    {
+      "city": "Overland Park",
+      "state": "KS",
+      "count": 7,
+      "slug": "overland-park-ks"
+    },
+    {
+      "city": "Lafayette",
+      "state": "LA",
+      "count": 7,
+      "slug": "lafayette-la"
+    },
+    {
+      "city": "Shreveport",
+      "state": "LA",
+      "count": 7,
+      "slug": "shreveport-la"
+    },
+    {
+      "city": "Beverly",
+      "state": "MA",
+      "count": 7,
+      "slug": "beverly-ma"
+    },
+    {
+      "city": "Boston",
+      "state": "MA",
+      "count": 7,
+      "slug": "boston-ma"
+    },
+    {
+      "city": "Brookline",
+      "state": "MA",
+      "count": 7,
+      "slug": "brookline-ma"
+    },
+    {
+      "city": "Cambridge",
+      "state": "MA",
+      "count": 7,
+      "slug": "cambridge-ma"
+    },
+    {
+      "city": "Frederick",
+      "state": "MD",
+      "count": 7,
+      "slug": "frederick-md"
+    },
+    {
+      "city": "Hagerstown",
+      "state": "MD",
+      "count": 7,
+      "slug": "hagerstown-md"
+    },
+    {
+      "city": "Salisbury",
+      "state": "MD",
+      "count": 7,
+      "slug": "salisbury-md"
+    },
+    {
+      "city": "Rochester",
+      "state": "MN",
+      "count": 7,
+      "slug": "rochester-mn"
+    },
+    {
+      "city": "Saint Cloud",
+      "state": "MN",
+      "count": 7,
+      "slug": "saint-cloud-mn"
+    },
+    {
+      "city": "Jefferson City",
+      "state": "MO",
+      "count": 7,
+      "slug": "jefferson-city-mo"
+    },
+    {
+      "city": "Cary",
+      "state": "NC",
+      "count": 7,
+      "slug": "cary-nc"
+    },
+    {
+      "city": "Jacksonville",
+      "state": "NC",
+      "count": 7,
+      "slug": "jacksonville-nc"
+    },
+    {
+      "city": "Hoboken",
+      "state": "NJ",
+      "count": 7,
+      "slug": "hoboken-nj"
+    },
+    {
+      "city": "Poughkeepsie",
+      "state": "NY",
+      "count": 7,
+      "slug": "poughkeepsie-ny"
+    },
+    {
+      "city": "Lima",
+      "state": "OH",
+      "count": 7,
+      "slug": "lima-oh"
+    },
+    {
+      "city": "Mason",
+      "state": "OH",
+      "count": 7,
+      "slug": "mason-oh"
+    },
+    {
+      "city": "Norman",
+      "state": "OK",
+      "count": 7,
+      "slug": "norman-ok"
+    },
+    {
+      "city": "West Chester",
+      "state": "PA",
+      "count": 7,
+      "slug": "west-chester-pa"
+    },
+    {
+      "city": "East Greenwich",
+      "state": "RI",
+      "count": 7,
+      "slug": "east-greenwich-ri"
+    },
+    {
+      "city": "Aiken",
+      "state": "SC",
+      "count": 7,
+      "slug": "aiken-sc"
+    },
+    {
+      "city": "Anderson",
+      "state": "SC",
+      "count": 7,
+      "slug": "anderson-sc"
+    },
+    {
+      "city": "Florence",
+      "state": "SC",
+      "count": 7,
+      "slug": "florence-sc"
+    },
+    {
+      "city": "Mount Pleasant",
+      "state": "SC",
+      "count": 7,
+      "slug": "mount-pleasant-sc"
+    },
+    {
+      "city": "Cordova",
+      "state": "TN",
+      "count": 7,
+      "slug": "cordova-tn"
+    },
+    {
+      "city": "Murfreesboro",
+      "state": "TN",
+      "count": 7,
+      "slug": "murfreesboro-tn"
+    },
+    {
+      "city": "Amarillo",
+      "state": "TX",
+      "count": 7,
+      "slug": "amarillo-tx"
+    },
+    {
+      "city": "Garland",
+      "state": "TX",
+      "count": 7,
+      "slug": "garland-tx"
+    },
+    {
+      "city": "Killeen",
+      "state": "TX",
+      "count": 7,
+      "slug": "killeen-tx"
+    },
+    {
+      "city": "Kingwood",
+      "state": "TX",
+      "count": 7,
+      "slug": "kingwood-tx"
+    },
+    {
+      "city": "Longview",
+      "state": "TX",
+      "count": 7,
+      "slug": "longview-tx"
+    },
+    {
+      "city": "Odessa",
+      "state": "TX",
+      "count": 7,
+      "slug": "odessa-tx"
+    },
+    {
+      "city": "Pearland",
+      "state": "TX",
+      "count": 7,
+      "slug": "pearland-tx"
+    },
+    {
+      "city": "Newport News",
+      "state": "VA",
+      "count": 7,
+      "slug": "newport-news-va"
+    },
+    {
+      "city": "Portsmouth",
+      "state": "VA",
+      "count": 7,
+      "slug": "portsmouth-va"
+    },
+    {
+      "city": "Reston",
+      "state": "VA",
+      "count": 7,
+      "slug": "reston-va"
+    },
+    {
+      "city": "Roanoke",
+      "state": "VA",
+      "count": 7,
+      "slug": "roanoke-va"
+    },
+    {
+      "city": "Bellingham",
+      "state": "WA",
+      "count": 7,
+      "slug": "bellingham-wa"
+    },
+    {
+      "city": "Everett",
+      "state": "WA",
+      "count": 7,
+      "slug": "everett-wa"
+    },
+    {
+      "city": "Yakima",
+      "state": "WA",
+      "count": 7,
+      "slug": "yakima-wa"
+    },
+    {
+      "city": "Alameda",
+      "state": "CA",
+      "count": 6,
+      "slug": "alameda-ca"
+    },
+    {
+      "city": "Altadena",
+      "state": "CA",
+      "count": 6,
+      "slug": "altadena-ca"
+    },
+    {
+      "city": "Encino",
+      "state": "CA",
+      "count": 6,
+      "slug": "encino-ca"
+    },
+    {
+      "city": "Huntington Beach",
+      "state": "CA",
+      "count": 6,
+      "slug": "huntington-beach-ca"
+    },
+    {
+      "city": "Modesto",
+      "state": "CA",
+      "count": 6,
+      "slug": "modesto-ca"
+    },
+    {
+      "city": "Rancho Santa Margarita",
+      "state": "CA",
+      "count": 6,
+      "slug": "rancho-santa-margarita-ca"
+    },
+    {
+      "city": "Sherman Oaks",
+      "state": "CA",
+      "count": 6,
+      "slug": "sherman-oaks-ca"
+    },
+    {
+      "city": "Simi Valley",
+      "state": "CA",
+      "count": 6,
+      "slug": "simi-valley-ca"
+    },
+    {
+      "city": "Sunnyvale",
+      "state": "CA",
+      "count": 6,
+      "slug": "sunnyvale-ca"
+    },
+    {
+      "city": "Tustin",
+      "state": "CA",
+      "count": 6,
+      "slug": "tustin-ca"
+    },
+    {
+      "city": "Walnut Creek",
+      "state": "CA",
+      "count": 6,
+      "slug": "walnut-creek-ca"
+    },
+    {
+      "city": "Yorba Linda",
+      "state": "CA",
+      "count": 6,
+      "slug": "yorba-linda-ca"
+    },
+    {
+      "city": "Fort Collins",
+      "state": "CO",
+      "count": 6,
+      "slug": "fort-collins-co"
+    },
+    {
+      "city": "Lakewood",
+      "state": "CO",
+      "count": 6,
+      "slug": "lakewood-co"
+    },
+    {
+      "city": "Pueblo",
+      "state": "CO",
+      "count": 6,
+      "slug": "pueblo-co"
+    },
+    {
+      "city": "Stamford",
+      "state": "CT",
+      "count": 6,
+      "slug": "stamford-ct"
+    },
+    {
+      "city": "Deland",
+      "state": "FL",
+      "count": 6,
+      "slug": "deland-fl"
+    },
+    {
+      "city": "Lake Mary",
+      "state": "FL",
+      "count": 6,
+      "slug": "lake-mary-fl"
+    },
+    {
+      "city": "Melbourne",
+      "state": "FL",
+      "count": 6,
+      "slug": "melbourne-fl"
+    },
+    {
+      "city": "Ormond Beach",
+      "state": "FL",
+      "count": 6,
+      "slug": "ormond-beach-fl"
+    },
+    {
+      "city": "Vero Beach",
+      "state": "FL",
+      "count": 6,
+      "slug": "vero-beach-fl"
+    },
+    {
+      "city": "Douglasville",
+      "state": "GA",
+      "count": 6,
+      "slug": "douglasville-ga"
+    },
+    {
+      "city": "Martinez",
+      "state": "GA",
+      "count": 6,
+      "slug": "martinez-ga"
+    },
+    {
+      "city": "Smyrna",
+      "state": "GA",
+      "count": 6,
+      "slug": "smyrna-ga"
+    },
+    {
+      "city": "Suwanee",
+      "state": "GA",
+      "count": 6,
+      "slug": "suwanee-ga"
+    },
+    {
+      "city": "Idaho Falls",
+      "state": "ID",
+      "count": 6,
+      "slug": "idaho-falls-id"
+    },
+    {
+      "city": "Evanston",
+      "state": "IL",
+      "count": 6,
+      "slug": "evanston-il"
+    },
+    {
+      "city": "Bloomington",
+      "state": "IN",
+      "count": 6,
+      "slug": "bloomington-in"
+    },
+    {
+      "city": "Carmel",
+      "state": "IN",
+      "count": 6,
+      "slug": "carmel-in"
+    },
+    {
+      "city": "Elkhart",
+      "state": "IN",
+      "count": 6,
+      "slug": "elkhart-in"
+    },
+    {
+      "city": "Fishers",
+      "state": "IN",
+      "count": 6,
+      "slug": "fishers-in"
+    },
+    {
+      "city": "Valparaiso",
+      "state": "IN",
+      "count": 6,
+      "slug": "valparaiso-in"
+    },
+    {
+      "city": "Fall River",
+      "state": "MA",
+      "count": 6,
+      "slug": "fall-river-ma"
+    },
+    {
+      "city": "Shrewsbury",
+      "state": "MA",
+      "count": 6,
+      "slug": "shrewsbury-ma"
+    },
+    {
+      "city": "Columbia",
+      "state": "MD",
+      "count": 6,
+      "slug": "columbia-md"
+    },
+    {
+      "city": "Westminster",
+      "state": "MD",
+      "count": 6,
+      "slug": "westminster-md"
+    },
+    {
+      "city": "Jackson",
+      "state": "MI",
+      "count": 6,
+      "slug": "jackson-mi"
+    },
+    {
+      "city": "Monroe",
+      "state": "MI",
+      "count": 6,
+      "slug": "monroe-mi"
+    },
+    {
+      "city": "Tupelo",
+      "state": "MS",
+      "count": 6,
+      "slug": "tupelo-ms"
+    },
+    {
+      "city": "Goldsboro",
+      "state": "NC",
+      "count": 6,
+      "slug": "goldsboro-nc"
+    },
+    {
+      "city": "High Point",
+      "state": "NC",
+      "count": 6,
+      "slug": "high-point-nc"
+    },
+    {
+      "city": "Bridgewater",
+      "state": "NJ",
+      "count": 6,
+      "slug": "bridgewater-nj"
+    },
+    {
+      "city": "Summit",
+      "state": "NJ",
+      "count": 6,
+      "slug": "summit-nj"
+    },
+    {
+      "city": "Reno",
+      "state": "NV",
+      "count": 6,
+      "slug": "reno-nv"
+    },
+    {
+      "city": "Jamaica",
+      "state": "NY",
+      "count": 6,
+      "slug": "jamaica-ny"
+    },
+    {
+      "city": "Schenectady",
+      "state": "NY",
+      "count": 6,
+      "slug": "schenectady-ny"
+    },
+    {
+      "city": "Akron",
+      "state": "OH",
+      "count": 6,
+      "slug": "akron-oh"
+    },
+    {
+      "city": "Beavercreek",
+      "state": "OH",
+      "count": 6,
+      "slug": "beavercreek-oh"
+    },
+    {
+      "city": "Centerville",
+      "state": "OH",
+      "count": 6,
+      "slug": "centerville-oh"
+    },
+    {
+      "city": "Parma",
+      "state": "OH",
+      "count": 6,
+      "slug": "parma-oh"
+    },
+    {
+      "city": "Springfield",
+      "state": "OH",
+      "count": 6,
+      "slug": "springfield-oh"
+    },
+    {
+      "city": "Hillsboro",
+      "state": "OR",
+      "count": 6,
+      "slug": "hillsboro-or"
+    },
+    {
+      "city": "Lake Oswego",
+      "state": "OR",
+      "count": 6,
+      "slug": "lake-oswego-or"
+    },
+    {
+      "city": "Allentown",
+      "state": "PA",
+      "count": 6,
+      "slug": "allentown-pa"
+    },
+    {
+      "city": "Butler",
+      "state": "PA",
+      "count": 6,
+      "slug": "butler-pa"
+    },
+    {
+      "city": "Camp Hill",
+      "state": "PA",
+      "count": 6,
+      "slug": "camp-hill-pa"
+    },
+    {
+      "city": "Collegeville",
+      "state": "PA",
+      "count": 6,
+      "slug": "collegeville-pa"
+    },
+    {
+      "city": "Lansdale",
+      "state": "PA",
+      "count": 6,
+      "slug": "lansdale-pa"
+    },
+    {
+      "city": "Newtown Square",
+      "state": "PA",
+      "count": 6,
+      "slug": "newtown-square-pa"
+    },
+    {
+      "city": "Scranton",
+      "state": "PA",
+      "count": 6,
+      "slug": "scranton-pa"
+    },
+    {
+      "city": "Wynnewood",
+      "state": "PA",
+      "count": 6,
+      "slug": "wynnewood-pa"
+    },
+    {
+      "city": "Orangeburg",
+      "state": "SC",
+      "count": 6,
+      "slug": "orangeburg-sc"
+    },
+    {
+      "city": "Simpsonville",
+      "state": "SC",
+      "count": 6,
+      "slug": "simpsonville-sc"
+    },
+    {
+      "city": "Carrollton",
+      "state": "TX",
+      "count": 6,
+      "slug": "carrollton-tx"
+    },
+    {
+      "city": "College Station",
+      "state": "TX",
+      "count": 6,
+      "slug": "college-station-tx"
+    },
+    {
+      "city": "Mcallen",
+      "state": "TX",
+      "count": 6,
+      "slug": "mcallen-tx"
+    },
+    {
+      "city": "Missouri City",
+      "state": "TX",
+      "count": 6,
+      "slug": "missouri-city-tx"
+    },
+    {
+      "city": "New Braunfels",
+      "state": "TX",
+      "count": 6,
+      "slug": "new-braunfels-tx"
+    },
+    {
+      "city": "Rockwall",
+      "state": "TX",
+      "count": 6,
+      "slug": "rockwall-tx"
+    },
+    {
+      "city": "Round Rock",
+      "state": "TX",
+      "count": 6,
+      "slug": "round-rock-tx"
+    },
+    {
+      "city": "San Angelo",
+      "state": "TX",
+      "count": 6,
+      "slug": "san-angelo-tx"
+    },
+    {
+      "city": "Waco",
+      "state": "TX",
+      "count": 6,
+      "slug": "waco-tx"
+    },
+    {
+      "city": "Herndon",
+      "state": "VA",
+      "count": 6,
+      "slug": "herndon-va"
+    },
+    {
+      "city": "Vienna",
+      "state": "VA",
+      "count": 6,
+      "slug": "vienna-va"
+    },
+    {
+      "city": "Warrenton",
+      "state": "VA",
+      "count": 6,
+      "slug": "warrenton-va"
+    },
+    {
+      "city": "Woodbridge",
+      "state": "VA",
+      "count": 6,
+      "slug": "woodbridge-va"
+    },
+    {
+      "city": "Menomonee Falls",
+      "state": "WI",
+      "count": 6,
+      "slug": "menomonee-falls-wi"
+    },
+    {
+      "city": "Oshkosh",
+      "state": "WI",
+      "count": 6,
+      "slug": "oshkosh-wi"
+    },
+    {
+      "city": "Sheboygan",
+      "state": "WI",
+      "count": 6,
+      "slug": "sheboygan-wi"
+    },
+    {
+      "city": "Fairbanks",
+      "state": "AK",
+      "count": 5,
+      "slug": "fairbanks-ak"
+    },
+    {
+      "city": "Dothan",
+      "state": "AL",
+      "count": 5,
+      "slug": "dothan-al"
+    },
+    {
+      "city": "Tuscaloosa",
+      "state": "AL",
+      "count": 5,
+      "slug": "tuscaloosa-al"
+    },
+    {
+      "city": "Fort Smith",
+      "state": "AR",
+      "count": 5,
+      "slug": "fort-smith-ar"
+    },
+    {
+      "city": "North Little Rock",
+      "state": "AR",
+      "count": 5,
+      "slug": "north-little-rock-ar"
+    },
+    {
+      "city": "Arcadia",
+      "state": "CA",
+      "count": 5,
+      "slug": "arcadia-ca"
+    },
+    {
+      "city": "Berkeley",
+      "state": "CA",
+      "count": 5,
+      "slug": "berkeley-ca"
+    },
+    {
+      "city": "Chino",
+      "state": "CA",
+      "count": 5,
+      "slug": "chino-ca"
+    },
+    {
+      "city": "Corona",
+      "state": "CA",
+      "count": 5,
+      "slug": "corona-ca"
+    },
+    {
+      "city": "Costa Mesa",
+      "state": "CA",
+      "count": 5,
+      "slug": "costa-mesa-ca"
+    },
+    {
+      "city": "Danville",
+      "state": "CA",
+      "count": 5,
+      "slug": "danville-ca"
+    },
+    {
+      "city": "El Cajon",
+      "state": "CA",
+      "count": 5,
+      "slug": "el-cajon-ca"
+    },
+    {
+      "city": "El Dorado Hills",
+      "state": "CA",
+      "count": 5,
+      "slug": "el-dorado-hills-ca"
+    },
+    {
+      "city": "Elk Grove",
+      "state": "CA",
+      "count": 5,
+      "slug": "elk-grove-ca"
+    },
+    {
+      "city": "Fair Oaks",
+      "state": "CA",
+      "count": 5,
+      "slug": "fair-oaks-ca"
+    },
+    {
+      "city": "Fontana",
+      "state": "CA",
+      "count": 5,
+      "slug": "fontana-ca"
+    },
+    {
+      "city": "Hayward",
+      "state": "CA",
+      "count": 5,
+      "slug": "hayward-ca"
+    },
+    {
+      "city": "La Jolla",
+      "state": "CA",
+      "count": 5,
+      "slug": "la-jolla-ca"
+    },
+    {
+      "city": "Mission Viejo",
+      "state": "CA",
+      "count": 5,
+      "slug": "mission-viejo-ca"
+    },
+    {
+      "city": "Murrieta",
+      "state": "CA",
+      "count": 5,
+      "slug": "murrieta-ca"
+    },
+    {
+      "city": "Napa",
+      "state": "CA",
+      "count": 5,
+      "slug": "napa-ca"
+    },
+    {
+      "city": "North Hollywood",
+      "state": "CA",
+      "count": 5,
+      "slug": "north-hollywood-ca"
+    },
+    {
+      "city": "Oxnard",
+      "state": "CA",
+      "count": 5,
+      "slug": "oxnard-ca"
+    },
+    {
+      "city": "Palo Alto",
+      "state": "CA",
+      "count": 5,
+      "slug": "palo-alto-ca"
+    },
+    {
+      "city": "Poway",
+      "state": "CA",
+      "count": 5,
+      "slug": "poway-ca"
+    },
+    {
+      "city": "Redwood City",
+      "state": "CA",
+      "count": 5,
+      "slug": "redwood-city-ca"
+    },
+    {
+      "city": "Roseville",
+      "state": "CA",
+      "count": 5,
+      "slug": "roseville-ca"
+    },
+    {
+      "city": "San Dimas",
+      "state": "CA",
+      "count": 5,
+      "slug": "san-dimas-ca"
+    },
+    {
+      "city": "San Gabriel",
+      "state": "CA",
+      "count": 5,
+      "slug": "san-gabriel-ca"
+    },
+    {
+      "city": "West Covina",
+      "state": "CA",
+      "count": 5,
+      "slug": "west-covina-ca"
+    },
+    {
+      "city": "Aurora",
+      "state": "CO",
+      "count": 5,
+      "slug": "aurora-co"
+    },
+    {
+      "city": "Loveland",
+      "state": "CO",
+      "count": 5,
+      "slug": "loveland-co"
+    },
+    {
+      "city": "Westminster",
+      "state": "CO",
+      "count": 5,
+      "slug": "westminster-co"
+    },
+    {
+      "city": "Danbury",
+      "state": "CT",
+      "count": 5,
+      "slug": "danbury-ct"
+    },
+    {
+      "city": "Fairfield",
+      "state": "CT",
+      "count": 5,
+      "slug": "fairfield-ct"
+    },
+    {
+      "city": "Greenwich",
+      "state": "CT",
+      "count": 5,
+      "slug": "greenwich-ct"
+    },
+    {
+      "city": "West Hartford",
+      "state": "CT",
+      "count": 5,
+      "slug": "west-hartford-ct"
+    },
+    {
+      "city": "Dover",
+      "state": "DE",
+      "count": 5,
+      "slug": "dover-de"
+    },
+    {
+      "city": "Cape Coral",
+      "state": "FL",
+      "count": 5,
+      "slug": "cape-coral-fl"
+    },
+    {
+      "city": "Coral Springs",
+      "state": "FL",
+      "count": 5,
+      "slug": "coral-springs-fl"
+    },
+    {
+      "city": "Daytona Beach",
+      "state": "FL",
+      "count": 5,
+      "slug": "daytona-beach-fl"
+    },
+    {
+      "city": "Doral",
+      "state": "FL",
+      "count": 5,
+      "slug": "doral-fl"
+    },
+    {
+      "city": "Jupiter",
+      "state": "FL",
+      "count": 5,
+      "slug": "jupiter-fl"
+    },
+    {
+      "city": "Lake City",
+      "state": "FL",
+      "count": 5,
+      "slug": "lake-city-fl"
+    },
+    {
+      "city": "Maitland",
+      "state": "FL",
+      "count": 5,
+      "slug": "maitland-fl"
+    },
+    {
+      "city": "Miami Beach",
+      "state": "FL",
+      "count": 5,
+      "slug": "miami-beach-fl"
+    },
+    {
+      "city": "Mount Dora",
+      "state": "FL",
+      "count": 5,
+      "slug": "mount-dora-fl"
+    },
+    {
+      "city": "Palm Beach Gardens",
+      "state": "FL",
+      "count": 5,
+      "slug": "palm-beach-gardens-fl"
+    },
+    {
+      "city": "Panama City",
+      "state": "FL",
+      "count": 5,
+      "slug": "panama-city-fl"
+    },
+    {
+      "city": "Port St Lucie",
+      "state": "FL",
+      "count": 5,
+      "slug": "port-st-lucie-fl"
+    },
+    {
+      "city": "Riverview",
+      "state": "FL",
+      "count": 5,
+      "slug": "riverview-fl"
+    },
+    {
+      "city": "Winter Garden",
+      "state": "FL",
+      "count": 5,
+      "slug": "winter-garden-fl"
+    },
+    {
+      "city": "Winter Park",
+      "state": "FL",
+      "count": 5,
+      "slug": "winter-park-fl"
+    },
+    {
+      "city": "Albany",
+      "state": "GA",
+      "count": 5,
+      "slug": "albany-ga"
+    },
+    {
+      "city": "Athens",
+      "state": "GA",
+      "count": 5,
+      "slug": "athens-ga"
+    },
+    {
+      "city": "Augusta",
+      "state": "GA",
+      "count": 5,
+      "slug": "augusta-ga"
+    },
+    {
+      "city": "Columbus",
+      "state": "GA",
+      "count": 5,
+      "slug": "columbus-ga"
+    },
+    {
+      "city": "Conyers",
+      "state": "GA",
+      "count": 5,
+      "slug": "conyers-ga"
+    },
+    {
+      "city": "Covington",
+      "state": "GA",
+      "count": 5,
+      "slug": "covington-ga"
+    },
+    {
+      "city": "Lawrenceville",
+      "state": "GA",
+      "count": 5,
+      "slug": "lawrenceville-ga"
+    },
+    {
+      "city": "Mcdonough",
+      "state": "GA",
+      "count": 5,
+      "slug": "mcdonough-ga"
+    },
+    {
+      "city": "Newnan",
+      "state": "GA",
+      "count": 5,
+      "slug": "newnan-ga"
+    },
+    {
+      "city": "Warner Robins",
+      "state": "GA",
+      "count": 5,
+      "slug": "warner-robins-ga"
+    },
+    {
+      "city": "Davenport",
+      "state": "IA",
+      "count": 5,
+      "slug": "davenport-ia"
+    },
+    {
+      "city": "Fort Dodge",
+      "state": "IA",
+      "count": 5,
+      "slug": "fort-dodge-ia"
+    },
+    {
+      "city": "Coeur D Alene",
+      "state": "ID",
+      "count": 5,
+      "slug": "coeur-d-alene-id"
+    },
+    {
+      "city": "Decatur",
+      "state": "IL",
+      "count": 5,
+      "slug": "decatur-il"
+    },
+    {
+      "city": "Elmhurst",
+      "state": "IL",
+      "count": 5,
+      "slug": "elmhurst-il"
+    },
+    {
+      "city": "Joliet",
+      "state": "IL",
+      "count": 5,
+      "slug": "joliet-il"
+    },
+    {
+      "city": "Lemont",
+      "state": "IL",
+      "count": 5,
+      "slug": "lemont-il"
+    },
+    {
+      "city": "Libertyville",
+      "state": "IL",
+      "count": 5,
+      "slug": "libertyville-il"
+    },
+    {
+      "city": "Lombard",
+      "state": "IL",
+      "count": 5,
+      "slug": "lombard-il"
+    },
+    {
+      "city": "Oak Lawn",
+      "state": "IL",
+      "count": 5,
+      "slug": "oak-lawn-il"
+    },
+    {
+      "city": "Quincy",
+      "state": "IL",
+      "count": 5,
+      "slug": "quincy-il"
+    },
+    {
+      "city": "Schaumburg",
+      "state": "IL",
+      "count": 5,
+      "slug": "schaumburg-il"
+    },
+    {
+      "city": "Skokie",
+      "state": "IL",
+      "count": 5,
+      "slug": "skokie-il"
+    },
+    {
+      "city": "Waukegan",
+      "state": "IL",
+      "count": 5,
+      "slug": "waukegan-il"
+    },
+    {
+      "city": "Wheaton",
+      "state": "IL",
+      "count": 5,
+      "slug": "wheaton-il"
+    },
+    {
+      "city": "Anderson",
+      "state": "IN",
+      "count": 5,
+      "slug": "anderson-in"
+    },
+    {
+      "city": "Greenwood",
+      "state": "IN",
+      "count": 5,
+      "slug": "greenwood-in"
+    },
+    {
+      "city": "Mishawaka",
+      "state": "IN",
+      "count": 5,
+      "slug": "mishawaka-in"
+    },
+    {
+      "city": "New Haven",
+      "state": "IN",
+      "count": 5,
+      "slug": "new-haven-in"
+    },
+    {
+      "city": "Lawrence",
+      "state": "KS",
+      "count": 5,
+      "slug": "lawrence-ks"
+    },
+    {
+      "city": "Topeka",
+      "state": "KS",
+      "count": 5,
+      "slug": "topeka-ks"
+    },
+    {
+      "city": "Alexandria",
+      "state": "LA",
+      "count": 5,
+      "slug": "alexandria-la"
+    },
+    {
+      "city": "Houma",
+      "state": "LA",
+      "count": 5,
+      "slug": "houma-la"
+    },
+    {
+      "city": "Lake Charles",
+      "state": "LA",
+      "count": 5,
+      "slug": "lake-charles-la"
+    },
+    {
+      "city": "Monroe",
+      "state": "LA",
+      "count": 5,
+      "slug": "monroe-la"
+    },
+    {
+      "city": "Slidell",
+      "state": "LA",
+      "count": 5,
+      "slug": "slidell-la"
+    },
+    {
+      "city": "Hingham",
+      "state": "MA",
+      "count": 5,
+      "slug": "hingham-ma"
+    },
+    {
+      "city": "Lowell",
+      "state": "MA",
+      "count": 5,
+      "slug": "lowell-ma"
+    },
+    {
+      "city": "Springfield",
+      "state": "MA",
+      "count": 5,
+      "slug": "springfield-ma"
+    },
+    {
+      "city": "Worcester",
+      "state": "MA",
+      "count": 5,
+      "slug": "worcester-ma"
+    },
+    {
+      "city": "Owings Mills",
+      "state": "MD",
+      "count": 5,
+      "slug": "owings-mills-md"
+    },
+    {
+      "city": "Bloomfield Hills",
+      "state": "MI",
+      "count": 5,
+      "slug": "bloomfield-hills-mi"
+    },
+    {
+      "city": "Farmington Hills",
+      "state": "MI",
+      "count": 5,
+      "slug": "farmington-hills-mi"
+    },
+    {
+      "city": "Lansing",
+      "state": "MI",
+      "count": 5,
+      "slug": "lansing-mi"
+    },
+    {
+      "city": "Livonia",
+      "state": "MI",
+      "count": 5,
+      "slug": "livonia-mi"
+    },
+    {
+      "city": "Traverse City",
+      "state": "MI",
+      "count": 5,
+      "slug": "traverse-city-mi"
+    },
+    {
+      "city": "Duluth",
+      "state": "MN",
+      "count": 5,
+      "slug": "duluth-mn"
+    },
+    {
+      "city": "Cape Girardeau",
+      "state": "MO",
+      "count": 5,
+      "slug": "cape-girardeau-mo"
+    },
+    {
+      "city": "Florissant",
+      "state": "MO",
+      "count": 5,
+      "slug": "florissant-mo"
+    },
+    {
+      "city": "Kirkwood",
+      "state": "MO",
+      "count": 5,
+      "slug": "kirkwood-mo"
+    },
+    {
+      "city": "O'fallon",
+      "state": "MO",
+      "count": 5,
+      "slug": "o-fallon-mo"
+    },
+    {
+      "city": "Meridian",
+      "state": "MS",
+      "count": 5,
+      "slug": "meridian-ms"
+    },
+    {
+      "city": "Vicksburg",
+      "state": "MS",
+      "count": 5,
+      "slug": "vicksburg-ms"
+    },
+    {
+      "city": "Apex",
+      "state": "NC",
+      "count": 5,
+      "slug": "apex-nc"
+    },
+    {
+      "city": "Gastonia",
+      "state": "NC",
+      "count": 5,
+      "slug": "gastonia-nc"
+    },
+    {
+      "city": "Bismarck",
+      "state": "ND",
+      "count": 5,
+      "slug": "bismarck-nd"
+    },
+    {
+      "city": "Columbus",
+      "state": "NE",
+      "count": 5,
+      "slug": "columbus-ne"
+    },
+    {
+      "city": "Englewood",
+      "state": "NJ",
+      "count": 5,
+      "slug": "englewood-nj"
+    },
+    {
+      "city": "Hamilton",
+      "state": "NJ",
+      "count": 5,
+      "slug": "hamilton-nj"
+    },
+    {
+      "city": "Hillsborough",
+      "state": "NJ",
+      "count": 5,
+      "slug": "hillsborough-nj"
+    }
+  ]
+}
