@@ -7,7 +7,7 @@ const TOTAL_PREK = DISTRICTS.reduce((s, d) => s + (d.prek || 0), 0);
 const ONE_SCHOOL = DISTRICTS.filter((d) => d.count === 1).length;
 
 export const metadata = pageMeta("/districts", {
-  title: `Preschools by School District — ${formatNumber(DISTRICTS.length)} Districts | My Preschool Fair`,
+  title: `Preschools by School District — ${formatNumber(DISTRICTS.length)} | My Preschool Fair`,
   description:
     `Browse public schools with pre-K programs in ${formatNumber(DISTRICTS.length)} US school districts, grouped by state.`,
 });
@@ -21,7 +21,7 @@ export default function DistrictsPage() {
     (a, b) => byState[b].length - byState[a].length || a.localeCompare(b)
   );
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by school district" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by school district" }], "/districts"),
     collectionPageNode({
       pagePath: "/districts",
       name: "Preschools by school district",

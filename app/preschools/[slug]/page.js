@@ -28,8 +28,10 @@ import {
   jsonLdGraph,
   pageMeta,
   parsePreschoolParam,
+  prekCountSentence,
   preschoolUrl,
-  seoTitle,
+  schoolTitle,
+  seoDescription,
   titleCase,
 } from "@/lib/preschools";
 import { getRaceSex } from "@/lib/raceSex";
@@ -108,19 +110,15 @@ function kindExplanation(s, agg) {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const valid = parsePreschoolParam(slug);
-  if (!valid) return {};
+  if (!valid) return { robots: { index: false, follow: false } };
   const s = getPreschool(valid);
-  if (!s) return {};
-  const label = prekLabel(s);
-  const title = seoTitle(
-    s.name,
-    `— ${cityDisplay(s.city, s.state)} | ${formatNumber(s.prek)} ${label === "funded slots" ? "Funded Slots" : "Pre-K Pupils"} | My Preschool Fair`
-  );
+  if (!s) return { robots: { index: false, follow: false } };
+  const title = schoolTitle(s);
   const desc =
     s.src === "hs"
-      ? `${s.name} in ${cityDisplay(s.city, s.state)} is a ${hsKind(s.programType).toLowerCase()} with ${formatNumber(s.prek)} funded slots, ages ${s.ages}. ${schoolKind(s)}.`
-      : `${s.name} in ${cityDisplay(s.city, s.state)} has ${formatNumber(s.prek)} pre-K pupils${s.total != null ? ` and ${formatNumber(s.total)} pupils in total` : ""}, grades ${s.lowestGrade}–${s.highestGrade}. ${schoolKind(s)}.`;
-  return pageMeta(preschoolUrl(s), { title, description: desc.slice(0, 160) });
+      ? `${s.name} in ${cityDisplay(s.city, s.state)} is a ${hsKind(s.programType).toLowerCase()} with ${prekCountSentence(s)}, ages ${s.ages}. ${schoolKind(s)}.`
+      : `${s.name} in ${cityDisplay(s.city, s.state)} has ${prekCountSentence(s)}${s.total != null ? ` and ${formatNumber(s.total)} pupils in total` : ""}, grades ${s.lowestGrade}–${s.highestGrade}. ${schoolKind(s)}.`;
+  return pageMeta(preschoolUrl(s), { title, description: seoDescription(desc) });
 }
 
 export default async function PreschoolPage({ params }) {
@@ -347,7 +345,7 @@ export default async function PreschoolPage({ params }) {
       { name: "Home", url: "/" },
       { name: `Preschools in ${s.state}`, url: `/states/${s.state}` },
       { name: s.name },
-    ]),
+    ], pagePath),
     {
       "@type": type,
       "@id": `${SITE_URL}${pagePath}#school`,
@@ -372,7 +370,7 @@ export default async function PreschoolPage({ params }) {
           }
         : {}),
     },
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

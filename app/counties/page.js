@@ -18,7 +18,7 @@ export default function CountiesPage() {
     (a, b) => byState[b].length - byState[a].length || a.localeCompare(b)
   );
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by county" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by county" }], "/counties"),
     collectionPageNode({
       pagePath: "/counties",
       name: "Preschools by county",

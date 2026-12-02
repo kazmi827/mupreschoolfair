@@ -19,7 +19,9 @@ import {
   jsonLdGraph,
   pageMeta,
   parseZipParam,
+  pluralize,
   preschoolUrl,
+  seoDescription,
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
@@ -30,15 +32,15 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const { zip } = await params;
   const parsed = parseZipParam(zip);
-  if (!parsed) return {};
+  if (!parsed) return { robots: { index: false, follow: false } };
   const found = findZip(parsed.zip);
-  if (!found) return {};
+  if (!found) return { robots: { index: false, follow: false } };
   const title = seoTitle(
     `Preschools in ZIP ${found.zip}`,
-    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
+    `— ${formatNumber(found.count)} ${pluralize(found.count, "School")} | My Preschool Fair`
   );
   const desc = `${formatNumber(found.count)} preschools and pre-K programs in ZIP code ${found.zip}, ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
-  return pageMeta(`/zips/${found.zip}`, { title, description: desc.slice(0, 160) });
+  return pageMeta(`/zips/${found.zip}`, { title, description: seoDescription(desc) });
 }
 
 export default async function ZipPage({ params }) {
@@ -89,7 +91,7 @@ export default async function ZipPage({ params }) {
       { name: "Preschools by ZIP code", url: "/zips" },
       { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
       { name: `Preschools in ZIP ${found.zip}` },
-    ]),
+    ], pagePath),
     collectionPageNode({
       pagePath,
       name: `Preschools in ZIP ${found.zip}`,
@@ -98,7 +100,7 @@ export default async function ZipPage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest pre-K programs in ZIP ${found.zip}`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.slice(0, 50).map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -106,7 +108,7 @@ export default async function ZipPage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

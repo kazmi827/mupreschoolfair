@@ -19,7 +19,9 @@ import {
   jsonLdGraph,
   pageMeta,
   parseProgramParam,
+  pluralize,
   preschoolUrl,
+  seoDescription,
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
@@ -27,18 +29,36 @@ import {
 export const revalidate = 86400;
 export const dynamicParams = true;
 
+// Title-only short labels: the full NCES label ("Early childhood
+// program/child care center", 41 chars) + " Preschools in <State>" runs
+// past 65 chars, and seoTitle's word-boundary cut then strips the state
+// name entirely. The page heading and body keep the full label; only
+// the <title> uses the short form, so the state is always visible.
+const PROGRAM_SHORT_LABELS = {
+  "Early childhood program/child care center": "Early Childhood",
+  "Special program emphasis": "Special Program",
+};
+
+// Description label: sentence-case, proper nouns kept ("Montessori").
+function programDescLabel(program) {
+  const short = PROGRAM_SHORT_LABELS[program] || program;
+  return short === "Montessori" ? short : short.toLowerCase();
+}
+
 export async function generateMetadata({ params }) {
   const { program } = await params;
   const parsed = parseProgramParam(program);
-  if (!parsed) return {};
+  if (!parsed) return { robots: { index: false, follow: false } };
   const found = findProgram(parsed.programSlug, parsed.state);
-  if (!found) return {};
+  if (!found) return { robots: { index: false, follow: false } };
+  const stateName = STATE_NAMES[found.state] || found.state;
+  const label = PROGRAM_SHORT_LABELS[found.program] || found.program;
   const title = seoTitle(
-    `${found.program} Preschools in ${STATE_NAMES[found.state] || found.state}`,
-    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
+    `${label} Preschools in ${stateName}`,
+    `— ${formatNumber(found.count)} ${pluralize(found.count, "School")} | My Preschool Fair`
   );
-  const desc = `${formatNumber(found.count)} private ${found.program.toLowerCase()} preschools and pre-K programs in ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
-  return pageMeta(`/programs/${found.programSlug}-${found.state.toLowerCase()}`, { title, description: desc.slice(0, 160) });
+  const desc = `${formatNumber(found.count)} private ${programDescLabel(found.program)} preschools and pre-K programs in ${stateName}. See the largest pre-K programs by enrollment and request a tour.`;
+  return pageMeta(`/programs/${found.programSlug}-${found.state.toLowerCase()}`, { title, description: seoDescription(desc) });
 }
 
 export default async function ProgramPage({ params }) {
@@ -86,7 +106,7 @@ export default async function ProgramPage({ params }) {
       { name: "Preschools by program type", url: "/programs" },
       { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
       { name: display },
-    ]),
+    ], pagePath),
     collectionPageNode({
       pagePath,
       name: display,
@@ -95,7 +115,7 @@ export default async function ProgramPage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest ${found.program.toLowerCase()} pre-K programs in ${stateName}`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.slice(0, 50).map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -103,7 +123,7 @@ export default async function ProgramPage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

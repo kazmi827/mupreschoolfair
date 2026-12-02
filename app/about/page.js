@@ -4,14 +4,14 @@ import { DATA_DATES, formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, p
 const CITIES_COUNT = getAllCities(2).length;
 
 export const metadata = pageMeta("/about", {
-  title: "About & Methodology — How This Directory Is Built | My Preschool Fair",
+  title: "About & Methodology — How It's Built | My Preschool Fair",
   description:
-    "My Preschool Fair lists 55,327 preschools and pre-K programs — private schools, public schools with pre-K, and Head Start centers — from the National Center for Education Statistics, 2023–24, and the U.S. Department of Health and Human Services, December 2026. Learn what is included, what is not, and how to request a correction.",
+    "My Preschool Fair lists 55,327 preschools and pre-K programs — private, public and Head Start — from NCES 2023–24 and HHS, December 2026.",
 });
 
 export default function AboutPage() {
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "About & methodology" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "About & methodology" }], "/about"),
     {
       "@type": "AboutPage",
       "@id": "https://mypreschoolfair.com/about#about",

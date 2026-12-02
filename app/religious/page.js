@@ -4,7 +4,7 @@ import { DATA_DATES, STATE_NAMES, formatNumber, getAllReligious, jsonLdGraph, br
 const RELIGIOUS = getAllReligious();
 
 export const metadata = pageMeta("/religious", {
-  title: `Preschools by Religious Affiliation — ${formatNumber(RELIGIOUS.length)} Affiliations | My Preschool Fair`,
+  title: `Preschools by Religious Affiliation — ${formatNumber(RELIGIOUS.length)} | My Preschool Fair`,
   description:
     `Browse private preschools and pre-K programs by religious affiliation — Roman Catholic, Nonsectarian, Lutheran and more — in ${formatNumber(RELIGIOUS.length)} state affiliation combinations.`,
 });
@@ -16,7 +16,7 @@ export default function ReligiousPage() {
   }
   const stateCodes = Object.keys(byState).sort((a, b) => a.localeCompare(b));
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by religious affiliation" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by religious affiliation" }], "/religious"),
     collectionPageNode({
       pagePath: "/religious",
       name: "Preschools by religious affiliation",

@@ -1,7 +1,12 @@
 # My Preschool Fair — preschool and pre-K program directory
 # Data: National Center for Education Statistics, Private School Universe
-# Survey, 2023–24 school year (latest available; next release spring 2027).
-# 12,882 preschools, 603,091 pre-K pupils, 51 states. Private schools only.
+# Survey and Common Core of Data, 2023–24 school year (latest available;
+# next release spring 2027), and U.S. Department of Health and Human
+# Services, Administration for Children and Families, Office of Head Start
+# (December 2026, refreshed daily).
+# 55,327 preschools and pre-K programs: 12,882 private schools, 29,405
+# public schools with pre-K, 13,040 Head Start centers. 1,962,616 pre-K
+# pupils (private + public) and 570,646 Head Start funded slots. 51 states.
 # See /about for methodology.
 
 # Home
@@ -21,6 +26,11 @@ https://mypreschoolfair.com/states/GA
 # Directories
 https://mypreschoolfair.com/states
 https://mypreschoolfair.com/cities
+https://mypreschoolfair.com/zips
+https://mypreschoolfair.com/counties
+https://mypreschoolfair.com/programs
+https://mypreschoolfair.com/religious
+https://mypreschoolfair.com/districts
 
-# Sitemap index (full URL list, 13,436 URLs)
+# Sitemap index (full URL list, 86,482 URLs)
 https://mypreschoolfair.com/sitemap.xml

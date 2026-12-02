@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, cityUrl, formatNumber, getAggregates, getAllCities, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
+import { DATA_DATES, STATE_NAMES, cityUrl, formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
 
-const AGG = getAggregates() || {};
-const TOTAL = AGG.total || 55327;
 const CITIES = getAllCities(2);
 
 export const metadata = pageMeta("/cities", {
   title: `Preschools by City — ${formatNumber(CITIES.length)} Cities | My Preschool Fair`,
   description:
-    `Browse preschools and pre-K programs in ${formatNumber(CITIES.length)} US cities with 2 or more preschools — Chicago, Houston, San Antonio, Brooklyn, Miami and more. ${formatNumber(TOTAL)} preschools in total.`,
+    `Browse preschools and pre-K programs in ${formatNumber(CITIES.length)} US cities with 2 or more preschools — Chicago, Houston, San Antonio, Brooklyn and Miami.`,
 });
 
 export default function CitiesPage() {
@@ -21,7 +19,7 @@ export default function CitiesPage() {
     (a, b) => byState[b].length - byState[a].length || a.localeCompare(b)
   );
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by city" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by city" }], "/cities"),
     collectionPageNode({
       pagePath: "/cities",
       name: "Preschools by city",

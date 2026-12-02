@@ -19,7 +19,9 @@ import {
   jsonLdGraph,
   pageMeta,
   parseReligiousParam,
+  pluralize,
   preschoolUrl,
+  seoDescription,
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
@@ -30,15 +32,16 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const { religious } = await params;
   const parsed = parseReligiousParam(religious);
-  if (!parsed) return {};
+  if (!parsed) return { robots: { index: false, follow: false } };
   const found = findReligious(parsed.religiousSlug, parsed.state);
-  if (!found) return {};
+  if (!found) return { robots: { index: false, follow: false } };
   const title = seoTitle(
     `${found.religious} Preschools in ${STATE_NAMES[found.state] || found.state}`,
-    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
+    `— ${formatNumber(found.count)} ${pluralize(found.count, "School")} | My Preschool Fair`
   );
-  const desc = `${formatNumber(found.count)} private ${found.religious.toLowerCase()} preschools and pre-K programs in ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
-  return pageMeta(`/religious/${found.religiousSlug}-${found.state.toLowerCase()}`, { title, description: desc.slice(0, 160) });
+  // Affiliation kept as recorded (proper nouns stay capitalized).
+  const desc = `${formatNumber(found.count)} private ${found.religious} preschools and pre-K programs in ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
+  return pageMeta(`/religious/${found.religiousSlug}-${found.state.toLowerCase()}`, { title, description: seoDescription(desc) });
 }
 
 export default async function ReligiousPage({ params }) {
@@ -86,7 +89,7 @@ export default async function ReligiousPage({ params }) {
       { name: "Preschools by religious affiliation", url: "/religious" },
       { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
       { name: display },
-    ]),
+    ], pagePath),
     collectionPageNode({
       pagePath,
       name: display,
@@ -95,7 +98,7 @@ export default async function ReligiousPage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest ${found.religious.toLowerCase()} pre-K programs in ${stateName}`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.slice(0, 50).map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -103,7 +106,7 @@ export default async function ReligiousPage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

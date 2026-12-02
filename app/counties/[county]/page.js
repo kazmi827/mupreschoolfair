@@ -19,7 +19,9 @@ import {
   jsonLdGraph,
   pageMeta,
   parseCountyParam,
+  pluralize,
   preschoolUrl,
+  seoDescription,
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
@@ -30,15 +32,15 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const { county } = await params;
   const parsed = parseCountyParam(county);
-  if (!parsed) return {};
+  if (!parsed) return { robots: { index: false, follow: false } };
   const found = findCounty(parsed.countySlug, parsed.state);
-  if (!found) return {};
+  if (!found) return { robots: { index: false, follow: false } };
   const title = seoTitle(
     `Preschools in ${titleCase(found.county)}, ${found.state}`,
-    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
+    `— ${formatNumber(found.count)} ${pluralize(found.count, "School")} | My Preschool Fair`
   );
   const desc = `${formatNumber(found.count)} preschools and pre-K programs in ${titleCase(found.county)}, ${STATE_NAMES[found.state] || found.state}. See the largest pre-K programs by enrollment and request a tour.`;
-  return pageMeta(`/counties/${found.slug}`, { title, description: desc.slice(0, 160) });
+  return pageMeta(`/counties/${found.slug}`, { title, description: seoDescription(desc) });
 }
 
 export default async function CountyPage({ params }) {
@@ -93,7 +95,7 @@ export default async function CountyPage({ params }) {
       { name: "Preschools by county", url: "/counties" },
       { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
       { name: `Preschools in ${display}` },
-    ]),
+    ], pagePath),
     collectionPageNode({
       pagePath,
       name: `Preschools in ${display}`,
@@ -102,7 +104,7 @@ export default async function CountyPage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest pre-K programs in ${display}`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.slice(0, 50).map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -110,7 +112,7 @@ export default async function CountyPage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

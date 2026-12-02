@@ -14,7 +14,7 @@ export const metadata = pageMeta("/states", {
 export default function StatesPage() {
   const states = getStateStats();
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by state" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by state" }], "/states"),
     collectionPageNode({
       pagePath: "/states",
       name: "Preschools by state",

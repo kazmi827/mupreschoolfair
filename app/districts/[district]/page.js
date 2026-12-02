@@ -16,11 +16,12 @@ import {
   jsonLdGraph,
   pageMeta,
   preschoolUrl,
-  seoTitle,
+  seoDescription,
   titleCase,
 } from "@/lib/preschools";
 import {
   districtDisplay,
+  buildDistrictTitle,
   findDistrict,
   getAllDistricts,
   getDistrictCities,
@@ -34,16 +35,18 @@ export const dynamicParams = true;
 export async function generateMetadata({ params }) {
   const { district } = await params;
   const parsed = parseDistrictParam(district);
-  if (!parsed) return {};
+  if (!parsed) return { robots: { index: false, follow: false } };
   const found = findDistrict(parsed.slug);
-  if (!found) return {};
+  if (!found) return { robots: { index: false, follow: false } };
   const display = districtDisplay(found);
-  const title = seoTitle(
-    `Pre-K Programs in ${display} School District`,
-    `— ${formatNumber(found.count)} Schools | My Preschool Fair`
-  );
-  const desc = `${formatNumber(found.count)} public schools with pre-K programs in the ${display} school district, with ${formatNumber(found.prek)} pre-K pupils in total. See the schools by enrollment and request a tour.`;
-  return pageMeta(`/districts/${found.slug}`, { title, description: desc.slice(0, 160) });
+  const title = buildDistrictTitle(found);
+  // Short template (no trailing "See the schools..." clause, which was
+  // what always got cut) + word-boundary truncation as a backstop.
+  const desc =
+    found.count === 1
+      ? `1 public school with a pre-K program in ${display}, with ${formatNumber(found.prek)} pre-K pupils in total.`
+      : `${formatNumber(found.count)} public schools with pre-K programs in ${display}, with ${formatNumber(found.prek)} pre-K pupils in total.`;
+  return pageMeta(`/districts/${found.slug}`, { title, description: seoDescription(desc) });
 }
 
 export default async function DistrictPage({ params }) {
@@ -92,7 +95,7 @@ export default async function DistrictPage({ params }) {
       { name: "Preschools by school district", url: "/districts" },
       { name: `Preschools in ${stateName}`, url: `/states/${found.state}` },
       { name: `Pre-K programs in ${display} school district` },
-    ]),
+    ], pagePath),
     collectionPageNode({
       pagePath,
       name: `Pre-K programs in ${display} school district`,
@@ -101,7 +104,7 @@ export default async function DistrictPage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest pre-K programs in the ${display} school district`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -109,7 +112,7 @@ export default async function DistrictPage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

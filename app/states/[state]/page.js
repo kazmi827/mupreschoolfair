@@ -18,7 +18,9 @@ import {
   getStateStats,
   jsonLdGraph,
   pageMeta,
+  pluralize,
   preschoolUrl,
+  seoDescription,
   seoTitle,
   titleCase,
 } from "@/lib/preschools";
@@ -30,13 +32,13 @@ export async function generateMetadata({ params }) {
   const { state } = await params;
   const code = String(state).toUpperCase();
   const stats = getStateStats().find((s) => s.state === code);
-  if (!stats) return {};
+  if (!stats) return { robots: { index: false, follow: false } };
   const title = seoTitle(
     `Preschools in ${stats.name}`,
-    `— ${formatNumber(stats.count)} Schools | ${formatNumber(stats.prekPupils)} Pre-K Pupils | My Preschool Fair`
+    `— ${formatNumber(stats.count)} ${pluralize(stats.count, "School")} | ${formatNumber(stats.prekPupils)} Pre-K Pupils | My Preschool Fair`
   );
   const desc = `${formatNumber(stats.count)} preschools and pre-K programs in ${stats.name} with ${formatNumber(stats.prekPupils)} pre-K pupils. See the top cities and the 50 largest pre-K programs.`;
-  return pageMeta(`/states/${code}`, { title, description: desc.slice(0, 160) });
+  return pageMeta(`/states/${code}`, { title, description: seoDescription(desc) });
 }
 
 export default async function StatePage({ params }) {
@@ -90,7 +92,7 @@ export default async function StatePage({ params }) {
 
   const pagePath = `/states/${code}`;
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: `Preschools in ${name}` }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: `Preschools in ${name}` }], pagePath),
     collectionPageNode({
       pagePath,
       name: `Preschools in ${name} (${code})`,
@@ -99,7 +101,7 @@ export default async function StatePage({ params }) {
         "@type": "ItemList",
         "@id": `${SITE_URL}${pagePath}#schools`,
         name: `Largest pre-K programs in ${name}`,
-        itemListElement: schools.slice(0, 20).map((s, i) => ({
+        itemListElement: schools.slice(0, 50).map((s, i) => ({
           "@type": "ListItem",
           position: i + 1,
           url: `${SITE_URL}${preschoolUrl(s)}`,
@@ -107,7 +109,7 @@ export default async function StatePage({ params }) {
         })),
       },
     }),
-    faqPageNode(faqs),
+    faqPageNode(faqs, pagePath),
   ]);
 
   return (

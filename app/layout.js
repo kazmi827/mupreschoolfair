@@ -9,17 +9,12 @@ export const metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL || "https://mypreschoolfair.com"
   ),
-  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
+  // Fallback title/description only. No canonical or Open Graph here:
+  // every real page sets its own canonical via pageMeta, and the 404
+  // page (app/not-found.js) must NOT inherit the home canonical/title.
+  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs in the US",
   description:
     "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
-    description:
-      "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
-    url: "/",
-    type: "website",
-  },
 };
 
 export default function RootLayout({ children }) {

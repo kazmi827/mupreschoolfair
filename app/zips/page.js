@@ -18,7 +18,7 @@ export default function ZipsPage() {
     (a, b) => byState[b].length - byState[a].length || a.localeCompare(b)
   );
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by ZIP code" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by ZIP code" }], "/zips"),
     collectionPageNode({
       pagePath: "/zips",
       name: "Preschools by ZIP code",

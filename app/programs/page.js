@@ -16,7 +16,7 @@ export default function ProgramsPage() {
   }
   const stateCodes = Object.keys(byState).sort((a, b) => a.localeCompare(b));
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by program type" }]),
+    breadcrumbNodes([{ name: "Home", url: "/" }, { name: "Preschools by program type" }], "/programs"),
     collectionPageNode({
       pagePath: "/programs",
       name: "Preschools by program type",

@@ -30,7 +30,7 @@ const PREK_ONLY = AGG.prekOnly || 1513;
 const CITIES_COUNT = getAllCities(2).length;
 
 export const metadata = pageMeta("/", {
-  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs Across the US",
+  title: "My Preschool Fair — 55,327 Preschools & Pre-K Programs in the US",
   description:
     "Search 55,327 preschools and pre-K programs across the US — 1,962,616 pre-K pupils in 51 states. Compare programs by city and state and request a tour.",
 });
@@ -68,7 +68,7 @@ export default function HomePage() {
   const topStates = states.slice(0, 12);
 
   const jsonLd = jsonLdGraph([
-    breadcrumbNodes([{ name: "Home" }]),
+    breadcrumbNodes([{ name: "Home" }], "/"),
     collectionPageNode({
       pagePath: "/",
       name: "My Preschool Fair — Preschools & Pre-K Programs Across the US",
@@ -79,7 +79,7 @@ export default function HomePage() {
         items: topStates.map((s) => ({ url: `/states/${s.state}`, name: `${s.name} — ${formatNumber(s.count)} preschools` })),
       }),
     }),
-    faqPageNode(FAQS),
+    faqPageNode(FAQS, "/"),
   ]);
 
   return (
