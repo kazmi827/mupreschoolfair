@@ -1,13 +1,21 @@
-# My Preschool Fair — Data Contract (v3)
+# My Preschool Fair — Data Contract (v4)
 
 **Site:** mypreschoolfair.com (US preschool directory)
 **Data built:** 2 December 2026 (v2 merge: three national sources;
-v3 depth enrichment: per-school fields + per-area stats, same date)
+v3 depth enrichment: per-school fields + per-area stats, same date;
+v4: race/sex breakdowns, district hub pages, VT+TX+PA licensing pilot, same date)
 **Build script (reproducible):** `scripts/merge_sources_50k.py`
 **Verification script:** `scripts/verify_merged_data.mjs`
 (run from `site/`: `node ../scripts/verify_merged_data.mjs`)
 **Depth build script (reproducible):** `scripts/build_depth_data.py`
 **Depth verification script:** `scripts/validate_depth_data.py`
+**Race/sex build script (reproducible):** `scripts/build_race_sex_data.py`
+**District build script (reproducible):** `scripts/build_district_data.py`
+**District verification script:** `scripts/validate_district_data.mjs`
+(run from `site/`: `node ../scripts/validate_district_data.mjs`)
+**Licensing build scripts (reproducible):** `scripts/download_licensing.py`
+→ `scripts/match_licensing.py` → `scripts/build_licensing_shards.py`
+**Licensing verification script:** `scripts/validate_licensing.py`
 **Page map:** `docs/PAGE-MAP-50K.md` (sections 4–7 are the final spec)
 
 ## Depth data (v3 — per-school fields + per-area stats)
@@ -110,8 +118,169 @@ exactly with the v2 shards (checked by the validator).
 - **Head Start FTE / grades / lunch** — the Head Start location file
   has no staffing, grade-enrolment or lunch fields (funded slots are
   already stored as `prek` / `slots` in v2).
-- **Tuition, hours, website, ratings, reviews** — in no source,
-  never invented (same rule as v2).
+- **Tuition, hours, ratings, reviews** — in no survey source,
+  never invented (same rule as v2). **Website is the exception:**
+  CCD school websites DO exist — the CCD directory file (029)
+  carries a `WEBSITE` column, non-blank for 19,699 / 29,405 merged
+  CCD schools (67.0%, verified 2 Dec 2026) — but no website links
+  are shown on any page (out of scope for this build).
+  **Licensing exception (v4):** hours, capacity and a website ARE
+  shown for the 998 schools with a matched state license record
+  (see "Licensing pilot" below) — those values come from the state
+  registry, never from the survey data, and only those 998 pages
+  show them. Every other page still shows none of them.
+
+## Race/sex enrollment (v4 — CCD pre-K slice, PSS K–12 basis)
+
+Built 2 December 2026 by `scripts/build_race_sex_data.py` from the
+same NCES 2023–24 files already in the repo (no new download).
+Records live in `site/lib/preschools-data/race/R-<n>.json`
+(49 files, largest 89,998 bytes, limit 90,000), indexed per state
+in `race-index-<ST>.json` (51 files). Loader: `lib/raceSex.js`
+(`getRaceSex(slug)` — never throws, `null` on failure / no record).
+Renderer: `components/RaceSexSection.js` (race table + sex table,
+counts + % of reported; suppressed cells shown as "Not reported";
+a reported 0 is shown as a real 0). CCD heading: "Pre-K enrollment
+by race and sex". PSS heading: "Enrollment by race and sex", with
+an explicit whole-school / kindergarten-and-above label.
+
+| Field | Rule |
+|---|---|
+| `s` | Slug (join key to the v2 shards) |
+| `k` | `"ccd"` or `"pss"` |
+| `r` | Race counts in fixed order [AIAN, Asian, NHPI, Hispanic, Black, White, Two+]; CCD has an 8th entry (Not Specified). A `null` entry is a SUPPRESSED source value — shown as "Not reported", never as 0. |
+| `m` / `f` | Male / female pupil counts on the same basis as `r`; `null` when suppressed. |
+
+**Coverage basis — the two sources measure different populations,
+and the page labels this so it cannot be misread:** CCD = PRE-K
+pupils only (PK-grade slice of the CCD 052 cross-tab, 2023–24).
+PSS = WHOLE SCHOOL, kindergarten and above — the survey reports
+race/sex for K–12 pupils only (counts sum to the K–12 enrolment,
+`NUMSTUDS`); pre-K pupils are NOT in these counts, so this is
+never the pre-K classroom mix. PSS race mapping: P310=AIAN,
+P316=Asian, P318=NHPI, P320=Hispanic, P325=Black, P330=White,
+P332=Two+. PSS sex mapping: P340 (male) / P345 (female) against
+`NUMSTUDS`.
+
+**Coverage (verified 2 Dec 2026):** CCD 29,405 / 29,405; PSS
+12,882 / 12,882; Head Start 0 / 13,040 (no race/sex source exists
+for Head Start — the section renders nothing on HS pages, which
+is correct, not a gap). Total records 42,287. Reconciliation:
+29,302 CCD schools reconcile exactly, 0 mismatches, 103 partially
+suppressed (blank is the only suppression marker in the CCD file;
+it contains zero -1/-2 values). Two PSS schools have P340 >
+NUMSTUDS (Ahayah Academy `A1901459`, Guidepost Montessori
+`A2190505`) — the sex split is omitted for those two only.
+
+## District hub pages (v4 — CCD only, 9,816 pages)
+
+Built 2 December 2026 by `scripts/build_district_data.py` from the
+CCD 2023–24 directory file already in the repo (district id `LEAID`
+per school; no new download). Data lives in
+`site/lib/preschools-data/districts/` — 45 `DS-<n>.json` school-list
+shards (IL and TX split -1/-2; all ≤ 90,000 bytes, largest 89,989)
++ 50 per-state `district-stats-<ST>.json`. Loader:
+`lib/districts.js` (`getAllDistricts`, `findDistrict`,
+`getDistrictSchools`, `getDistrictCities`, `getDistrictsByState`,
+`districtUrl` / `districtSlug` / `districtDisplay`,
+`parseDistrictParam`; `lib/preschools.js` untouched). Pages:
+`app/districts/page.js` (hub list) and
+`app/districts/[district]/page.js` (detail: answer-first, stat
+cards, program-type breakdown, full school table linking to
+`/preschools/[slug]` and city hubs, CollectionPage + ItemList +
+FAQPage JSON-LD, self-canonical, no domain in title/description).
+Sitemap: new `districts` chunk (9,816 URLs) + `/districts` in the
+main chunk — total **86,482** (see "Sitemap" below). Zero URL
+changes to any pre-existing page.
+
+**Validation (verified 2 Dec 2026 — `validate_district_data.mjs`,
+all checks pass):** 9,816 districts; 29,405 / 29,405 CCD schools
+each in exactly one district; 0 slug collisions; largest districts
+Chicago 371 schools / 16,997 pre-K pupils, Clark County 228,
+Miami-Dade 218, Houston ISD 175. Total pre-K pupils across
+districts 1,359,525 (CCD-only). **Thin-page note:** 7,128 / 9,816
+districts (72.6%) have exactly 1 pre-K school; ≥2: 2,688; ≥3:
+1,858. All 9,816 were built as instructed — no threshold applied.
+CA, MI and OR have no district pages (no CCD schools in the
+2023–24 data for those states — a known NCES reporting quirk,
+not a bug).
+
+## Licensing pilot (v4 — VT + TX + PA registries, 998 schools)
+
+Built 2 December 2026 by `scripts/download_licensing.py` →
+`scripts/match_licensing.py` → `scripts/build_licensing_shards.py`,
+validated by `scripts/validate_licensing.py` (all checks pass).
+Full report: `docs/LICENSING-PILOT-MATCH-REPORT.md`. Records live
+in `site/lib/preschools-data/licensing/L-<n>.json` (4 files,
+largest 89,888 bytes) + `licensing-index-{VT,TX,PA}.json` in
+`site/lib/preschools-data/` (NOT inside `licensing/` — the loader
+reads them there). Loader: `lib/licensing.js`
+(`getLicensing(slug)` — lazy, never throws, `null` for unmatched).
+Renderer: `components/LicenseSection.js` (renders the section or
+nothing). **Scope: enrichment of EXISTING school pages only — no
+new school pages were created from licensing data, no URL changed.**
+
+| State | Registry rows (eligible*) | Matched schools | Match rate of eligible rows | Match rate of schools in state |
+|---|---|---|---|---|
+| VT | 1,053 | 67 | 6.4% | 25.1% (67 / 267) |
+| TX | 14,237 | 670 | 4.7% | 11.1% (670 / 6,063) |
+| PA | 6,518 | 261 | 4.0% | 15.2% (261 / 1,714) |
+| **Total** | **21,808** | **998** | **4.6%** | **12.4%** (998 / 8,044) |
+
+\* Eligible = child-care rows with a usable street address + ZIP.
+Excluded before matching: TX residential/placing operations and
+inactive rows; PA "Other" provider rows; rows with no usable street
+number or ZIP (PO boxes etc.).
+
+**Why the rates are low — and expected.** The registries are a
+different population from the directory: most licensed providers
+are family child-care homes that NCES/Head Start never cover, and
+most public-school pre-K sites are exempt from child-care
+licensing. TX matched only 9 of 4,170 CCD schools. By source:
+TX PSS 365 / HS 296 / CCD 9; PA PSS 168 / HS 93 / CCD 0; VT CCD
+46 / PSS 8 / HS 13.
+
+**Match rule (fuzzy only — no registry carries an NCES ID):**
+ZIP5 + city + street number equal, street-name token overlap
+≥ 0.8, name similarity ≥ 0.85 (Tier A) or ≥ 0.70 with an exact
+phone match (Tier B). A phone conflict rejects the pair unless
+name + address are exactly equal. One-to-one (a registry row
+matches at most one school and vice versa; highest score wins).
+Near-ties (another candidate within 0.05) are HELD for manual
+review, never attached: **35 held** (`data/licensing/ambiguous_<st>.json`).
+Chained brands: all 83 checked individually, no false match found.
+
+**Fields shown (only what that state's registry reports — missing
+stays missing):** license number + type, capacity, license dates,
+hours/days (TX 670/670, VT 63), website (TX 472), email, ages
+served, subsidy flag (PA Y 204), Keystone STARS level (PA) /
+Step Ahead STARS (VT), TX deficiency counts by the state's own
+risk levels (cited 594) with a link to the state's inspection
+history. **No fees anywhere** — no registry publishes them (the
+VT "monthly fee" fields from the brief do not exist in the actual
+dataset). TX deficiency counts are shown exactly as the state
+publishes them; NO safety score, grade or ranking is ever computed.
+PA STARS STAR 1 means "participating", not "low quality" — the
+level is labelled with the system name, never as a quality
+judgement. "Licensed" means the state issued a license, not an
+endorsement. Records carry `asOf` "2026-12-02".
+
+**Sources:** VT — Vermont Department for Children and Families,
+Child Development Division (Socrata open data). TX — Texas Health
+and Human Services Commission, Child Care Regulation (Socrata
+open data; per-record link uses the official Search Texas Child
+Care URL pattern with `operationId`). PA — Pennsylvania
+Department of Human Services (Socrata open data). PA/VT link to
+the open-data dataset page.
+
+**Refresh (monthly):** `download_licensing.py` →
+`match_licensing.py` → `build_licensing_shards.py` →
+`validate_licensing.py`. Page copy rule: the "Honest note" and
+the "Does this page show tuition or hours?" FAQ are conditioned
+on whether a license record exists for the school — tuition,
+curriculum, ratings and reviews are never shown on any page;
+hours, capacity and a website are shown only for the 998
+licensed schools, from the registry record.
 
 ## Sources (three)
 
@@ -140,8 +309,10 @@ Pre-K pupils (PSS + CCD only): **1,962,616**. Head Start funded slots:
 - State licensed childcare registries (TX/CA/NY/PA, verified 2 Dec 2026)
   are **NOT used** in v2 — the three national sources already exceed the
   50,000-page target. They stay a future expansion layer.
-- **No tuition, hours, curriculum, capacity, website, ratings or reviews**
-  in any source — never invent them.
+- **No tuition, hours, curriculum, capacity, ratings or reviews**
+  in any source — never invent them. (CCD school websites DO exist
+  in the source file — `WEBSITE` in CCD 029, 19,699 / 29,405 merged
+  schools, 67.0% — but are not displayed on any page.)
 
 ## Verification counts (all verified 2 Dec 2026)
 
@@ -302,11 +473,11 @@ All under `site/lib/preschools-data/`:
 - **`religious-stats.json`** — `[{ state, religious, religiousSlug, count }]`,
   423 rows (PSS only, ≥3 schools each).
 
-## Sitemap (9 chunks, 76,665 URLs)
+## Sitemap (10 chunks, 86,482 URLs)
 
 | Chunk | Count |
 |---|---|
-| main (home, about, /states, /cities, /zips, /counties, /programs, /religious + 51 state hubs) | 59 |
+| main (home, about, /districts, /states, /cities, /zips, /counties, /programs, /religious + 51 state hubs) | 60 |
 | preschools-0 (PSS) | 12,882 |
 | preschools-1 (CCD) | 29,405 |
 | preschools-2 (Head Start) | 13,040 |
@@ -315,7 +486,8 @@ All under `site/lib/preschools-data/`:
 | counties (≥2 schools, unique slugs) | 2,626 |
 | programs (PSS only, ≥3) | 204 |
 | religious (PSS only, ≥3) | 423 |
-| **TOTAL** | **76,665** |
+| districts (CCD districts, v4) | 9,816 |
+| **TOTAL** | **86,482** |
 
 `SITEMAP_LASTMOD` is `2026-12-02`.
 
@@ -449,7 +621,12 @@ Param parsing:
   show ages as **"Ages served (by program type): X"**, hide the total-pupils
   row (`total` is null), and show the grantee when present.
 - Never show fields a source lacks: no religious row for CCD/HS, no
-  tuition / hours / website anywhere, ever.
+  tuition / curriculum / ratings / reviews anywhere, ever. Hours,
+  capacity and a website are shown ONLY for the 998 schools with a
+  matched VT/TX/PA license record (v4, from the registry — see
+  "Licensing pilot"), and the Honest note + tuition/hours FAQ say so
+  conditionally. (School websites exist in the CCD
+  source file but are not displayed on any page.)
 - List-page tables use the column heading "Pre-K pupils / slots" when
   Head Start schools can appear; PSS-only pages (program, religious) use
   "Pre-K pupils".
@@ -466,8 +643,11 @@ Param parsing:
 - **2023-24 is the latest NCES survey** (biennial; next release spring
   2027). Head Start data is December 2026, refreshed daily.
   Some schools may have closed since; cite the data date (`DATA_DATES`).
-- **No tuition, hours, curriculum, capacity or website fields** in any
-  source — never invent them.
+- **No tuition, hours, curriculum or capacity fields** in any
+  survey source — never invent them. (CCD websites exist in the source
+  file — see the Sources caveats above — but are not displayed.)
+  Hours / capacity / website now appear for 998 schools only, from
+  the VT/TX/PA licensing registries (v4) — see "Licensing pilot".
 - `address` is stored UPPER CASE as in NCES; title-case at render time if
   the design wants it.
 - v1 verification script `scripts/verify_preschool_data.mjs` is superseded
