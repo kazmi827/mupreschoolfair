@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, formatNumber, getAllZips, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, zipUrl } from "@/lib/preschools";
+import { STATE_NAMES, formatNumber, getAllZips, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, zipUrl } from "@/lib/preschools";
 
 const ZIPS = getAllZips(2);
 
@@ -59,10 +59,7 @@ export default function ZipsPage() {
           <p className="data-note" style={{ marginTop: 16 }}>
             ZIP pages cover every ZIP code with 2 or more preschools in the
             directory. A ZIP code that spans states is listed under the state
-            holding the most schools in it. Sources: National Center for
-            Education Statistics, Private School Universe Survey and Common
-            Core of Data ({DATA_DATES.nces}); Head Start, U.S. Department
-            of Health and Human Services ({DATA_DATES.hs}).
+            holding the most schools in it.
           </p>
         </div>
       </section>

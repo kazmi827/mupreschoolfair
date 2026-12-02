@@ -49,10 +49,8 @@ export default function RootLayout({ children }) {
                 </div>
                 <p style={{ marginTop: 10 }}>
                   A directory of {formatNumber(TOTAL)} preschools and pre-K
-                  programs across the US — private and public schools from
-                  the National Center for Education Statistics, 2023–24,
-                  and Head Start centers from the U.S. Department of
-                  Health and Human Services, December 2026.
+                  programs across the US — private and public schools with
+                  pre-K programs, and Head Start centers.
                 </p>
               </div>
               <div>
@@ -89,10 +87,8 @@ export default function RootLayout({ children }) {
                 © {new Date().getFullYear()} My Preschool Fair. All rights reserved.
               </span>
               <span>
-                Data: NCES Private School Universe Survey and Common Core
-                of Data, 2023–24; Head Start, December 2026. Always
-                confirm current enrollment, hours and availability directly
-                with the school.
+                Always confirm current enrollment, hours and availability
+                directly with the school.
               </span>
             </div>
           </div>

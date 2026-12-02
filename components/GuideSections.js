@@ -56,7 +56,7 @@ export default function GuideSections({ school }) {
         <strong>General guidance, not school-specific advice.</strong> The
         sections below apply to any preschool visit. They describe what to
         look for and what to ask — they do not describe this {place}, because
-        tuition, hours, ratios and availability are not in the source data.
+        tuition, hours, ratios and availability are not listed for this {place}.
       </p>
 
       <div className="guide-grid">
@@ -161,7 +161,7 @@ export default function GuideSections({ school }) {
           )}
           <p>
             <strong>What is not here.</strong> Tuition, hours, capacity,
-            curriculum, ratings and reviews are not in the source data and
+            curriculum, ratings and reviews are not listed for this {place} and
             are never shown on this page.
           </p>
         </section>

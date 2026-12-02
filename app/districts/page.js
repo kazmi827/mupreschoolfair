@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, SITE_URL, STATE_NAMES, breadcrumbNodes, collectionPageNode, formatNumber, itemListNode, jsonLdGraph, pageMeta, titleCase } from "@/lib/preschools";
+import { SITE_URL, STATE_NAMES, breadcrumbNodes, collectionPageNode, formatNumber, itemListNode, jsonLdGraph, pageMeta, titleCase } from "@/lib/preschools";
 import { districtUrl, getAllDistricts } from "@/lib/districts";
 
 const DISTRICTS = getAllDistricts(1);
@@ -54,10 +54,6 @@ export default function DistrictsPage() {
               <Link href={districtUrl(DISTRICTS[0])}>{titleCase(DISTRICTS[0].name)}, {DISTRICTS[0].state}</Link>, with{" "}
               {formatNumber(DISTRICTS[0].count)} schools.
             </p>
-            <span className="answer-src">
-              Source: National Center for Education Statistics, Common Core
-              of Data ({DATA_DATES.nces})
-            </span>
           </div>
           {stateCodes.map((st) => (
             <div key={st} style={{ marginBottom: 28 }}>
@@ -74,10 +70,9 @@ export default function DistrictsPage() {
             </div>
           ))}
           <p className="data-note" style={{ marginTop: 16 }}>
-            District pages cover public schools with a pre-K program only
-            (National Center for Education Statistics, Common Core of Data,{" "}
-            {DATA_DATES.nces}). Private schools and Head Start centers have
-            no school district in the source data, so they are not listed
+            District pages cover public schools with a pre-K program only.
+            Private schools and Head Start centers have
+            no school district listed, so they are not listed
             here — find them on the city, ZIP and state pages instead.{" "}
             {formatNumber(ONE_SCHOOL)} of the {formatNumber(DISTRICTS.length)}{" "}
             districts have a single pre-K school in this directory.

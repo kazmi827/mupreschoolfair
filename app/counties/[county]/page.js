@@ -5,7 +5,6 @@ import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
 import {
-  DATA_DATES,
   SITE_URL,
   STATE_NAMES,
   breadcrumbNodes,
@@ -72,7 +71,7 @@ export default async function CountyPage({ params }) {
     },
     {
       q: `Does this county page list every preschool in ${display}?`,
-      a: `It lists every school in ${display} with a known county in the source data. Some public schools have no county assigned in the data — those schools still have their own school page and appear on their city and ZIP pages, just not here.`,
+      a: `It lists every school in ${display} with a known county. Some public schools have no county assigned — those schools still have their own school page and appear on their city and ZIP pages, just not here.`,
     },
     {
       q: `Are these standalone preschools?`,
@@ -80,7 +79,7 @@ export default async function CountyPage({ params }) {
     },
     {
       q: `Does this page show tuition or hours?`,
-      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not in the source data, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
+      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not listed here, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
     },
     {
       q: `How do I request a tour at a ${display} preschool?`,
@@ -153,12 +152,6 @@ export default async function CountyPage({ params }) {
                 )}
                 .
               </p>
-              <span className="answer-src">
-                Sources: National Center for Education Statistics, Private
-                School Universe Survey and Common Core of Data (
-                {DATA_DATES.nces}); Head Start, U.S. Department of Health
-                and Human Services ({DATA_DATES.hs})
-              </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
               <div className="stat-card accent">
@@ -196,7 +189,7 @@ export default async function CountyPage({ params }) {
               {display} by pre-K enrollment. The directory holds{" "}
               {formatNumber(found.count)} {display} preschools in total.
               County pages list only schools with a known county — some
-              public schools have no county assigned in the source data and
+              public schools have no county assigned and
               are not listed here.
             </p>
             <p>
@@ -208,12 +201,8 @@ export default async function CountyPage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="county-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Sources: National Center for Education Statistics, Private
-              School Universe Survey and Common Core of Data (
-              {DATA_DATES.nces}); Head Start, U.S. Department of Health
-              and Human Services ({DATA_DATES.hs}). Head Start figures are
-              funded slots, not pupils. Some schools may have closed since
-              the data was collected.
+              Head Start figures are funded slots, not pupils. Some schools
+              may have closed since the data was collected.
             </p>
           </article>
 

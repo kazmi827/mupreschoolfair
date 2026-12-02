@@ -5,7 +5,6 @@ import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
 import {
-  DATA_DATES,
   SITE_URL,
   STATE_NAMES,
   breadcrumbNodes,
@@ -82,7 +81,7 @@ export default async function StatePage({ params }) {
     },
     {
       q: `Does this page show tuition or hours?`,
-      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not in the survey data, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
+      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not listed here, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
     },
     {
       q: `How do I request a tour at a ${name} preschool?`,
@@ -151,12 +150,6 @@ export default async function StatePage({ params }) {
                 )}
                 .
               </p>
-              <span className="answer-src">
-                Sources: National Center for Education Statistics, Private
-                School Universe Survey and Common Core of Data (
-                {DATA_DATES.nces}); Head Start, U.S. Department of Health
-                and Human Services ({DATA_DATES.hs})
-              </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
               <div className="stat-card accent">
@@ -275,13 +268,9 @@ export default async function StatePage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="state-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Sources: National Center for Education Statistics, Private
-              School Universe Survey and Common Core of Data (
-              {DATA_DATES.nces}); Head Start, U.S. Department of Health
-              and Human Services ({DATA_DATES.hs}). Pre-K pupil counts
-              cover private and public schools only; Head Start figures are
-              funded slots. Some schools may have closed since the data was
-              collected.
+              Pre-K pupil counts cover private and public schools only; Head
+              Start figures are funded slots. Some schools may have closed
+              since the data was collected.
             </p>
           </article>
 

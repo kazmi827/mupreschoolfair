@@ -141,8 +141,8 @@ export function DataDepthTable({ school, depth }) {
         </table>
       </div>
       <p className="data-note">
-        Figures come from the same {isHs ? "source record" : "survey record"}{" "}
-        as the facts table above. {isHs && `${prekWord} are funded places, not enrolled pupils. `}
+        Figures on this page describe the same school as the facts table
+        above. {isHs && `${prekWord} are funded places, not enrolled pupils. `}
         Percentages are shares of the school&apos;s total pupils.
       </p>
     </div>

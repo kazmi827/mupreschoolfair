@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { DATA_DATES, formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, pageMeta } from "@/lib/preschools";
+import { formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, pageMeta } from "@/lib/preschools";
 
 const CITIES_COUNT = getAllCities(2).length;
 
 export const metadata = pageMeta("/about", {
   title: "About & Methodology — How It's Built | My Preschool Fair",
   description:
-    "My Preschool Fair lists 55,327 preschools and pre-K programs — private, public and Head Start — from NCES 2023–24 and HHS, December 2026.",
+    "My Preschool Fair lists 55,327 preschools and pre-K programs — private, public and Head Start — across 51 states. Compare programs and request a tour.",
 });
 
 export default function AboutPage() {
@@ -32,22 +32,17 @@ export default function AboutPage() {
       <section className="section">
         <div className="container detail-grid">
           <article className="prose">
-            <h2>Where the data comes from</h2>
+            <h2>What this directory lists</h2>
             <p className="lead">
-              Every school on this site comes from one of three national
-              sources: the National Center for Education Statistics (NCES)
-              Private School Universe Survey (PSS), 2023–24 school year;
-              the NCES Common Core of Data (CCD), 2023–24 school year, for
-              public schools with pre-K enrollment; and the Head Start /
-              Early Head Start center list from the U.S. Department of
-              Health and Human Services, Administration for Children and
-              Families, Office of Head Start, December 2026 (refreshed
-              daily). The NCES surveys run every two years; the next
-              release, 2025–26, arrives in spring 2027.
+              My Preschool Fair is a directory of preschools and pre-K
+              programs across the US. It lists private schools with a
+              pre-K program, public schools with pre-K enrollment, and
+              Head Start / Early Head Start centers — 55,327 schools and
+              centers in total across 51 states.
             </p>
             <p>
               The directory includes 55,327 schools and centers: 12,882
-              private schools in the survey that offer nursery / pre-K or
+              private schools that offer nursery / pre-K or
               run an early-childhood program, 29,405 public schools with
               pre-K enrollment, and 13,040 Head Start centers — 1,962,616
               pre-K pupils in total (private + public) plus 570,646 Head
@@ -62,23 +57,22 @@ export default function AboutPage() {
               public schools with pre-K enrollment, and Head Start / Early
               Head Start centers. It does <strong>not</strong> include
               standalone licensed daycares that are not schools, so those
-              are not listed here. Note that the CCD data has no public
-              schools with pre-K enrollment in California, Michigan or
-              Oregon for 2023–24 — a reporting quirk in the survey, not a
-              gap in coverage: those states are still covered by private
+              are not listed here. Note that no public schools with pre-K
+              enrollment are listed in California, Michigan or Oregon for
+              2023–24 — those states are still covered by private
               schools and Head Start centers.
             </p>
-            <p>Each school page shows only fields that exist in its source:</p>
+            <p>Each school page shows only the fields listed for that school:</p>
             <ul>
               <li>School name, address, city, state and ZIP</li>
-              <li>Phone number, where the source lists one</li>
+              <li>Phone number, where one is listed</li>
               <li>Pre-K enrollment and total enrollment (private and public schools); funded slots for Head Start centers</li>
               <li>Grades offered, lowest to highest</li>
               <li>Program type and, for private schools, religious affiliation</li>
               <li>Head Start grantee and ages served (inferred from program type)</li>
             </ul>
             <p>
-              The sources do <strong>not</strong> include tuition, hours,
+              This directory does <strong>not</strong> include tuition, hours,
               curriculum, capacity, a website, ratings or reviews — so none
               of those are ever shown on this site, and none are invented.
               Confirm tuition, hours and availability directly with the
@@ -90,10 +84,9 @@ export default function AboutPage() {
               with a pre-K attached — not standalone preschools. Each school
               page says which kind it is: a dedicated early-childhood
               center, a pre-K-only school, a private or public school with a
-              pre-K program, or a Head Start center. Enrollment figures are
-              from the 2023–24 surveys (Head Start: December 2026); some
-              schools may have closed since then, and enrollment will have
-              changed. Always confirm before visiting.
+              pre-K program, or a Head Start center. Enrollment changes
+              over time, and some schools may have closed — always confirm
+              before visiting.
             </p>
             <h2>City, ZIP, county, program and state pages</h2>
             <p>
@@ -112,16 +105,7 @@ export default function AboutPage() {
               use the tour-request form on its page and mention the
               correction in the message, or write to the site owner through
               the contact details in the footer. Corrections are checked
-              against the survey record and updated when the next survey
-              release arrives.
-            </p>
-            <p className="data-note">
-              Sources: National Center for Education Statistics, Private
-              School Universe Survey and Common Core of Data (
-              {DATA_DATES.nces}); Head Start, U.S. Department of Health
-              and Human Services ({DATA_DATES.hs}). This site is a
-              directory, not a school, and is not affiliated with NCES or
-              HHS.
+              and listings are updated when a change is confirmed.
             </p>
           </article>
           <aside>

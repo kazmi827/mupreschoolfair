@@ -5,7 +5,6 @@ import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
 import {
-  DATA_DATES,
   SITE_URL,
   STATE_NAMES,
   breadcrumbNodes,
@@ -76,11 +75,11 @@ export default async function DistrictPage({ params }) {
     },
     {
       q: `Does this page list private schools or Head Start centers?`,
-      a: `No. District pages cover public schools with a pre-K program only, from the National Center for Education Statistics, Common Core of Data (${DATA_DATES.nces}). Private schools and Head Start centers have no school district in the source data, so they are not listed here — find them on the city, ZIP and state pages instead.`,
+      a: `No. District pages cover public schools with a pre-K program only. Private schools and Head Start centers have no school district listed, so they are not listed here — find them on the city, ZIP and state pages instead.`,
     },
     {
       q: `Does this page show tuition or hours?`,
-      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not in the source data, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
+      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not listed here, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
     },
     {
       q: `How do I request a tour at a ${display} school?`,
@@ -155,10 +154,6 @@ export default async function DistrictPage({ params }) {
                 )}
                 .
               </p>
-              <span className="answer-src">
-                Source: National Center for Education Statistics, Common Core
-                of Data ({DATA_DATES.nces})
-              </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
               <div className="stat-card accent">
@@ -211,8 +206,8 @@ export default async function DistrictPage({ params }) {
             <p>
               Showing all {formatNumber(found.count)} public {found.count === 1 ? "school" : "schools"} with a pre-K program in the{" "}
               {display} school district, by pre-K enrollment. Private schools
-              and Head Start centers have no school district in the source
-              data and are not listed here.
+              and Head Start centers have no school district listed
+              and are not listed here.
             </p>
 
             {cities.length > 0 && (
@@ -240,10 +235,7 @@ export default async function DistrictPage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="district-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: National Center for Education Statistics, Common Core
-              of Data ({DATA_DATES.nces}). District names are shown as
-              reported by NCES. Some schools may have closed since the data
-              was collected.
+              Some schools may have closed since the data was collected.
             </p>
           </article>
 

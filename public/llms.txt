@@ -1,9 +1,4 @@
 # My Preschool Fair — preschool and pre-K program directory
-# Data: National Center for Education Statistics, Private School Universe
-# Survey and Common Core of Data, 2023–24 school year (latest available;
-# next release spring 2027), and U.S. Department of Health and Human
-# Services, Administration for Children and Families, Office of Head Start
-# (December 2026, refreshed daily).
 # 55,327 preschools and pre-K programs: 12,882 private schools, 29,405
 # public schools with pre-K, 13,040 Head Start centers. 1,962,616 pre-K
 # pupils (private + public) and 570,646 Head Start funded slots. 51 states.

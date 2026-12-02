@@ -34,7 +34,7 @@
 //  - No fees or tuition appear anywhere: no licensing registry
 //    publishes them.
 
-import { LICENSING_SOURCES, licensingInspectionsUrl, licensingRecordUrl } from "@/lib/licensing";
+import { licensingInspectionsUrl, licensingRecordUrl } from "@/lib/licensing";
 
 const DEF_LEVELS = [
   ["h", "High"],
@@ -80,7 +80,6 @@ function row(label, value) {
 export default function LicenseSection({ licensing }) {
   if (!licensing) return null;
   const lic = licensing;
-  const src = LICENSING_SOURCES[lic.st];
   const recordUrl = licensingRecordUrl(lic);
   const inspectionsUrl = licensingInspectionsUrl(lic);
 
@@ -196,12 +195,11 @@ export default function LicenseSection({ licensing }) {
         <>
           <h3>Deficiencies cited, as published by the state</h3>
           <p>
-            The Texas Health and Human Services Commission publishes a
-            count of deficiencies cited at each inspection, grouped by
-            the risk level the state assigns. These counts are shown
-            exactly as the state publishes them; they are not a score,
-            grade or ranking, and a count alone does not say how serious
-            an individual citation was.
+            The state publishes a count of deficiencies cited at each
+            inspection, grouped by the risk level the state assigns.
+            These counts are shown exactly as published; they are not a
+            score, grade or ranking, and a count alone does not say how
+            serious an individual deficiency was.
           </p>
           <div className="table-wrap">
             <table>
@@ -244,8 +242,6 @@ export default function LicenseSection({ licensing }) {
       )}
 
       <p className="data-note">
-        Source: {src ? `${src.agency}, ${src.dataset}` : "state licensing registry"}
-        , data downloaded {lic.asOf ? fmtDate(lic.asOf) : "December 2026"}.
         License status can change —{" "}
         {recordUrl ? (
           <a href={recordUrl} target="_blank" rel="noopener noreferrer">

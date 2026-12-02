@@ -122,7 +122,7 @@ export default function RaceSexSection({ school, raceSex }) {
       <h2>{heading}</h2>
       <p className="lead">
         {isCcd
-          ? "Pre-kindergarten pupils only, as reported in the 2023–24 survey."
+          ? "Pre-kindergarten pupils only."
           : "Whole school — kindergarten and above. These counts cover pupils in kindergarten through grade 12; pre-K pupils are not included, so this is not the pre-K classroom mix."}
       </p>
       <div className="table-wrap">
@@ -166,13 +166,9 @@ export default function RaceSexSection({ school, raceSex }) {
         </table>
       </div>
       <p className="data-note">
-        Source:{" "}
-        {isCcd
-          ? "National Center for Education Statistics, Common Core of Data (2023–24 school year), enrollment by race/ethnicity, sex and grade."
-          : "National Center for Education Statistics, Private School Universe Survey (2023–24 school year)."}
         {reportedRaceCount < 7 || rec.m == null || rec.f == null
-          ? " Some values are not shown because the survey suppressed them — a suppressed value is never shown as 0."
-          : " Counts of 0 are reported zeros, not missing data."}{" "}
+          ? "Some values are not shown because they were suppressed — a suppressed value is never shown as 0."
+          : "Counts of 0 are reported zeros, not missing data."}{" "}
         Percentages are shares of pupils with a reported race (or sex);
         {isCcd
           ? " the “Not specified” row counts pre-K pupils whose race was not reported."

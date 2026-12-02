@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, formatNumber, getAllReligious, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, religiousUrl } from "@/lib/preschools";
+import { STATE_NAMES, formatNumber, getAllReligious, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, religiousUrl } from "@/lib/preschools";
 
 const RELIGIOUS = getAllReligious();
 
@@ -55,10 +55,8 @@ export default function ReligiousPage() {
             </div>
           ))}
           <p className="data-note" style={{ marginTop: 16 }}>
-            Religious-affiliation pages cover private schools only, because
-            affiliation is recorded in the NCES Private School Universe
-            Survey ({DATA_DATES.nces}). Each combination has 3 or more
-            schools.
+            Religious-affiliation pages cover private schools only. Each
+            combination has 3 or more schools.
           </p>
         </div>
       </section>

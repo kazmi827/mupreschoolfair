@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, cityUrl, formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
+import { STATE_NAMES, cityUrl, formatNumber, getAllCities, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
 
 const CITIES = getAllCities(2);
 
@@ -59,11 +59,7 @@ export default function CitiesPage() {
           ))}
           <p className="data-note" style={{ marginTop: 16 }}>
             City pages cover every city with 2 or more preschools in the
-            directory ({formatNumber(cities.length)} cities). Sources:
-            National Center for Education Statistics, Private School
-            Universe Survey and Common Core of Data ({DATA_DATES.nces});
-            Head Start, U.S. Department of Health and Human Services (
-            {DATA_DATES.hs}).
+            directory ({formatNumber(cities.length)} cities).
           </p>
         </div>
       </section>

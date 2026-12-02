@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, formatNumber, getAggregates, getStateStats, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta } from "@/lib/preschools";
+import { formatNumber, getAggregates, getStateStats, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta } from "@/lib/preschools";
 
 const AGG = getAggregates() || {};
 const TOTAL = AGG.total || 55327;
@@ -60,12 +60,8 @@ export default function StatesPage() {
             </table>
           </div>
           <p className="data-note" style={{ marginTop: 16 }}>
-            Sources: National Center for Education Statistics, Private
-            School Universe Survey and Common Core of Data (
-            {DATA_DATES.nces}); Head Start, U.S. Department of Health
-            and Human Services ({DATA_DATES.hs}). Pre-K pupil counts cover
-            private and public schools only; Head Start figures are funded
-            slots.
+            Pre-K pupil counts cover private and public schools only; Head
+            Start figures are funded slots.
           </p>
         </div>
       </section>

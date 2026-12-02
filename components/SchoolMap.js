@@ -82,8 +82,7 @@ export default function SchoolMap({
           </a>
         </p>
         <p className="data-note">
-          No map is shown because the source data does not include
-          coordinates for this school.
+          No map is shown because no coordinates are listed for this school.
         </p>
       </div>
     );
@@ -108,7 +107,8 @@ export default function SchoolMap({
       </div>
       {!exact && (
         <p className="map-caption">
-          Map shows the city area — exact location not in the source data.
+          Map shows the city area — exact location is not listed for this
+          school.
         </p>
       )}
       <p className="map-links">

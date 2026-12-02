@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, formatNumber, getAllPrograms, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, programUrl } from "@/lib/preschools";
+import { STATE_NAMES, formatNumber, getAllPrograms, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, programUrl } from "@/lib/preschools";
 
 const PROGRAMS = getAllPrograms();
 
@@ -55,9 +55,8 @@ export default function ProgramsPage() {
             </div>
           ))}
           <p className="data-note" style={{ marginTop: 16 }}>
-            Program-type pages cover private schools only, because program
-            type is recorded in the NCES Private School Universe Survey (
-            {DATA_DATES.nces}). Each combination has 3 or more schools.
+            Program-type pages cover private schools only. Each combination
+            has 3 or more schools.
           </p>
         </div>
       </section>

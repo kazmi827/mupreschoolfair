@@ -10,9 +10,7 @@ import { AreaContext, DataDepthTable } from "@/components/DepthSections";
 import RaceSexSection from "@/components/RaceSexSection";
 import LicenseSection from "@/components/LicenseSection";
 import {
-  DATA_DATES,
   SITE_URL,
-  SOURCE_INFO,
   breadcrumbNodes,
   cityDisplay,
   cityUrl,
@@ -131,7 +129,6 @@ export default async function PreschoolPage({ params }) {
   const agg = getAggregates();
   const kind = schoolKind(s);
   const label = prekLabel(s);
-  const source = SOURCE_INFO[s.src] || SOURCE_INFO.pss;
   // Depth enrichment (v3): per-school fields + per-area medians.
   // Missing values stay missing — never invented.
   const depth = getDepth(s.slug);
@@ -171,7 +168,7 @@ export default async function PreschoolPage({ params }) {
       ? [
           {
             q: `Does ${s.name} offer Head Start?`,
-            a: `Yes. ${s.name} is a ${hsKind(s.programType).toLowerCase()} with ${formatNumber(s.prek)} funded slots, listed by the Office of Head Start in ${DATA_DATES.hs}. Funded slots are places the program is funded to fill — they are not enrolled-pupil counts.`,
+            a: `Yes. ${s.name} is a ${hsKind(s.programType).toLowerCase()} with ${formatNumber(s.prek)} funded slots. Funded slots are places the program is funded to fill — they are not enrolled-pupil counts.`,
           },
           {
             q: `How many funded slots does ${s.name} have?`,
@@ -179,7 +176,7 @@ export default async function PreschoolPage({ params }) {
           },
           {
             q: `What ages does ${s.name} serve?`,
-            a: `Ages served (by program type): ${s.ages}. Ages are inferred from the program type — Head Start serves ages 3 to 5, Early Head Start serves birth to 3 — they are not reported per center by the source.`,
+            a: `Ages served (by program type): ${s.ages}. Ages are inferred from the program type — Head Start serves ages 3 to 5, Early Head Start serves birth to 3 — they are not reported per center.`,
           },
           {
             q: `What type of program is ${s.name}?`,
@@ -191,13 +188,13 @@ export default async function PreschoolPage({ params }) {
           },
           {
             q: `Does this page show tuition or hours?`,
-            a: `No. Tuition, curriculum, ratings and reviews are not in the source data, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this center${licensing ? " — see the license section on this page" : " — no license record is shown for this center"}. Use the tour-request form on this page and ask the center directly.`,
+            a: `No. Tuition, curriculum, ratings and reviews are not listed for this center, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this center${licensing ? " — see the license section on this page" : " — no license record is shown for this center"}. Use the tour-request form on this page and ask the center directly.`,
           },
         ]
       : [
           {
             q: `Does ${s.name} offer pre-K?`,
-            a: `Yes. ${s.name} enrolled ${formatNumber(s.prek)} pre-K pupils in the ${DATA_DATES.nces} survey${s.total != null ? `, out of ${formatNumber(s.total)} pupils in total` : ""}.`,
+            a: `Yes. ${s.name} enrolled ${formatNumber(s.prek)} pre-K pupils${s.total != null ? `, out of ${formatNumber(s.total)} pupils in total` : ""}.`,
           },
           {
             q: `How many pre-K pupils does ${s.name} have?`,
@@ -220,7 +217,7 @@ export default async function PreschoolPage({ params }) {
           },
           {
             q: `Does this page show tuition or hours?`,
-            a: `No. Tuition, curriculum, ratings and reviews are not in the survey data, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this school${licensing ? " — see the license section on this page" : " — no license record is shown for this school"}. Use the tour-request form on this page and ask the school directly.`,
+            a: `No. Tuition, curriculum, ratings and reviews are not listed for this school, so they are never shown here. Hours, capacity and a website are shown only when a state license record lists them for this school${licensing ? " — see the license section on this page" : " — no license record is shown for this school"}. Use the tour-request form on this page and ask the school directly.`,
           },
         ];
 
@@ -229,7 +226,7 @@ export default async function PreschoolPage({ params }) {
   if (depth?.ratio != null) {
     faqs.push({
       q: "What is the student-teacher ratio?",
-      a: `${s.name} has a student-teacher ratio of ${depth.ratio} pupils per teacher, computed from the survey's teacher count; it is pupils per full-time-equivalent teacher.`,
+      a: `${s.name} has a student-teacher ratio of ${depth.ratio} pupils per teacher; it is pupils per full-time-equivalent teacher.`,
     });
   }
   if (cityRow) {
@@ -425,7 +422,6 @@ export default async function PreschoolPage({ params }) {
                 )}
                 .
               </p>
-              <span className="answer-src">Source: {source.citation}</span>
             </div>
 
             <h2>School facts</h2>
@@ -464,9 +460,9 @@ export default async function PreschoolPage({ params }) {
             <div className="callout honest">
               <p>
                 <strong>Honest note:</strong> this page shows the
-                school&apos;s {s.src === "hs" ? "center record" : "survey record"}, not a live listing. Tuition,
+                school&apos;s {s.src === "hs" ? "center record" : "listing"}, not a live listing. Tuition,
                 curriculum, ratings and reviews
-                are not in the {s.src === "hs" ? "source data" : "survey data"} and are never shown here. Hours,
+                are not listed for this {s.src === "hs" ? "center" : "school"} and are never shown here. Hours,
                 capacity and a website are shown only when a state license
                 record for this school lists them{licensing ? "" : " — no license record is shown for this school"}. Confirm
                 current enrollment and availability directly with the {s.src === "hs" ? "center" : "school"}{" "}
@@ -575,7 +571,7 @@ export default async function PreschoolPage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="school-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: {source.citation}. Some schools may have closed since
+              Some schools may have closed since
               the data was collected.
             </p>
           </article>

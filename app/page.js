@@ -5,7 +5,6 @@ import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
 import {
-  DATA_DATES,
   cityUrl,
   formatNumber,
   getAggregates,
@@ -38,7 +37,7 @@ export const metadata = pageMeta("/", {
 const FAQS = [
   {
     q: "How many preschools are listed on My Preschool Fair?",
-    a: "55,327 preschools and pre-K programs across 51 states: 12,882 private schools with a pre-K program, 29,405 public schools with pre-K, and 13,040 Head Start centers, with 1,962,616 pre-K pupils in total (private + public). Head Start adds 570,646 funded slots. The private and public lists come from the National Center for Education Statistics, 2023–24 school year; Head Start centers come from the U.S. Department of Health and Human Services, December 2026.",
+    a: "55,327 preschools and pre-K programs across 51 states: 12,882 private schools with a pre-K program, 29,405 public schools with pre-K, and 13,040 Head Start centers, with 1,962,616 pre-K pupils in total (private + public). Head Start adds 570,646 funded slots.",
   },
   {
     q: "Are these all standalone preschools?",
@@ -50,7 +49,7 @@ const FAQS = [
   },
   {
     q: "Does the site show tuition, hours or ratings?",
-    a: "No. The sources do not include tuition, hours, curriculum, capacity, a website, ratings or reviews, so none of those are shown anywhere on this site. Confirm them directly with the school — the tour-request form on each school page is the way to start that conversation.",
+    a: "No. Tuition, hours, curriculum, capacity, a website, ratings or reviews are not listed here, so none of those are shown anywhere on this site. Confirm them directly with the school — the tour-request form on each school page is the way to start that conversation.",
   },
   {
     q: "How do I request a tour?",
@@ -58,7 +57,7 @@ const FAQS = [
   },
   {
     q: "How current is the data?",
-    a: "The private and public school data is the 2023–24 school year survey, the latest available. The survey runs every two years and the next release arrives in spring 2027. Head Start center data is December 2026 and refreshes daily. Some schools may have closed since the data was collected — always confirm with the school before visiting.",
+    a: "Some schools may have closed since the data was collected — always confirm with the school before visiting.",
   },
 ];
 
@@ -228,10 +227,10 @@ export default function HomePage() {
           <article className="prose">
             <h2>What parents actually get here</h2>
             <p className="lead">
-              Every school page is built from the school&apos;s own survey
-              record — its address, phone, pre-K enrollment, total
-              enrollment, grades, program type and affiliation. Nothing is
-              invented, and nothing is hidden behind a paywall.
+              Every school page shows the school&apos;s own listing — its
+              address, phone, pre-K enrollment, total enrollment, grades,
+              program type and affiliation. Nothing is invented, and
+              nothing is hidden behind a paywall.
             </p>
             <p>
               That honesty has a limit worth knowing: most of the {formatNumber(TOTAL)}{" "}
@@ -242,19 +241,12 @@ export default function HomePage() {
             </p>
             <p>
               Tuition, hours, curriculum, capacity, websites, ratings and
-              reviews are not in the source data, so they are never shown
+              reviews are not listed here, so they are never shown
               here. The tour request is how you get those answers — straight
               from the school.
             </p>
             <h2 id="faq">Frequently asked questions</h2>
             <Faq items={FAQS} idPrefix="home-faq" />
-            <p className="data-note" style={{ marginTop: 16 }}>
-              Sources: National Center for Education Statistics, Private
-              School Universe Survey and Common Core of Data (
-              {DATA_DATES.nces}); Head Start, U.S. Department of Health
-              and Human Services ({DATA_DATES.hs}). Head Start figures are
-              funded slots, not pupils.
-            </p>
           </article>
           <aside>
             <div className="sticky-form">

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DATA_DATES, STATE_NAMES, countyUrl, formatNumber, getAllCounties, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
+import { STATE_NAMES, countyUrl, formatNumber, getAllCounties, jsonLdGraph, breadcrumbNodes, collectionPageNode, itemListNode, pageMeta, titleCase } from "@/lib/preschools";
 
 const COUNTIES = getAllCounties(2);
 
@@ -59,11 +59,8 @@ export default function CountiesPage() {
           <p className="data-note" style={{ marginTop: 16 }}>
             County pages cover every county with 2 or more preschools in the
             directory, and list only schools with a known county — some
-            public schools have no county assigned in the source data and
-            are not on county pages. Sources: National Center for Education
-            Statistics, Private School Universe Survey and Common Core of
-            Data ({DATA_DATES.nces}); Head Start, U.S. Department of
-            Health and Human Services ({DATA_DATES.hs}).
+            public schools have no county assigned and
+            are not on county pages.
           </p>
         </div>
       </section>

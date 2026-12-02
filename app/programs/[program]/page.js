@@ -5,7 +5,6 @@ import Reveal from "@/components/Reveal";
 import StatCounter from "@/components/StatCounter";
 import InquiryForm from "@/components/InquiryForm";
 import {
-  DATA_DATES,
   SITE_URL,
   STATE_NAMES,
   breadcrumbNodes,
@@ -87,11 +86,11 @@ export default async function ProgramPage({ params }) {
     },
     {
       q: `Does this page include public schools or Head Start centers?`,
-      a: `No. Program-type pages cover private schools only, because program type is recorded in the NCES Private School Universe Survey. Public schools and Head Start centers have their own school pages and appear on state, city, ZIP and county pages.`,
+      a: `No. Program-type pages cover private schools only. Public schools and Head Start centers have their own school pages and appear on state, city, ZIP and county pages.`,
     },
     {
       q: `Does this page show tuition or hours?`,
-      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not in the survey data, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
+      a: `No. Tuition, hours, curriculum, capacity, websites, ratings and reviews are not listed here, so they are never shown here. Use the tour-request form on a school page and ask the school directly.`,
     },
     {
       q: `How do I request a tour at a ${display} preschool?`,
@@ -165,10 +164,6 @@ export default async function ProgramPage({ params }) {
                 )}
                 .
               </p>
-              <span className="answer-src">
-                Source: National Center for Education Statistics, Private
-                School Universe Survey ({DATA_DATES.nces})
-              </span>
             </div>
             <div className="stat-grid" style={{ marginBottom: 8 }}>
               <div className="stat-card accent">
@@ -216,9 +211,7 @@ export default async function ProgramPage({ params }) {
             <h2>Frequently asked questions</h2>
             <Faq items={faqs} idPrefix="program-faq" />
             <p className="data-note" style={{ marginTop: 16 }}>
-              Source: National Center for Education Statistics, Private
-              School Universe Survey ({DATA_DATES.nces}). Private schools
-              only. Some schools may have closed since the survey.
+              Private schools only. Some schools may have closed.
             </p>
           </article>
 
